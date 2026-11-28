@@ -23,6 +23,9 @@ junit = "4.13.2"
 robolectric = "4.16.1"
 androidxTest = "1.7.0"
 
+# ../SitoKit, included as a composite build (settings.gradle.kts). Informative: substitution ignores it.
+sitokit = "0.1.0"
+
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
@@ -50,6 +53,11 @@ junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTest" }
 androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+
+sitokit-network = { module = "dev.sito8943.kit:network", version.ref = "sitokit" }
+sitokit-auth = { module = "dev.sito8943.kit:auth", version.ref = "sitokit" }
+sitokit-sync-core = { module = "dev.sito8943.kit:sync-core", version.ref = "sitokit" }
+sitokit-ui = { module = "dev.sito8943.kit:ui", version.ref = "sitokit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -20,5 +20,10 @@ dependencyResolutionManagement {
     }
 }
 
+// Shared sito Android code (network, auth, sync-core, ui). Composite build:
+// `dev.sito8943.kit:<module>` resolves to ../SitoKit, nothing is published.
+// Change the kit and bump every app together (SitoKit/README.md).
+includeBuild("../SitoKit")
+
 rootProject.name = "SitoNotas"
 include(":app")

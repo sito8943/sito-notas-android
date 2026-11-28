@@ -132,6 +132,11 @@ ksp {
 }
 
 dependencies {
+    implementation(libs.sitokit.network)
+    implementation(libs.sitokit.auth)
+    implementation(libs.sitokit.sync.core)
+    implementation(libs.sitokit.ui)
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
