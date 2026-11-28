@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.core.sync
 
 import dev.sito8943.sitonotas.core.auth.SessionState
 import dev.sito8943.sitonotas.core.data.entity.PendingStats
-import dev.sito8943.sitonotas.core.network.NetworkException
+import dev.sito8943.kit.network.NetworkException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview

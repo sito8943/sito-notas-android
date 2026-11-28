@@ -1,6 +1,6 @@
 package dev.sito8943.sitonotas.feature.auth
 
-import dev.sito8943.sitonotas.core.network.ApiException
+import dev.sito8943.kit.network.ApiException
 import dev.sito8943.sitonotas.feature.auth.data.SignUpRequest
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json

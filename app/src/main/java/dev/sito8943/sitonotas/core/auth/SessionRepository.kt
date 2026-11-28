@@ -1,8 +1,8 @@
 package dev.sito8943.sitonotas.core.auth
 
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.AuthTokenSupplier
-import dev.sito8943.sitonotas.core.network.RefreshOutcome
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.AuthTokenSupplier
+import dev.sito8943.kit.network.RefreshOutcome
 import dev.sito8943.sitonotas.feature.auth.data.AuthApi
 import dev.sito8943.sitonotas.feature.auth.data.AuthResponse
 import kotlinx.coroutines.CoroutineScope

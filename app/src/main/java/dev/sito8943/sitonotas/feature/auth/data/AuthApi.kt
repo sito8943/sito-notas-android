@@ -1,7 +1,6 @@
 package dev.sito8943.sitonotas.feature.auth.data
 
-import dev.sito8943.sitonotas.core.network.HttpMethod
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.RestClient
 
 /**
  * Endpoints de sito-auth (`servers/auth`, `AuthController`). Es el mismo
@@ -42,10 +41,9 @@ class AuthApi(private val client: RestClient) {
      * un token caducado (quien llama renueva la sesion antes con [session]).
      */
     suspend fun changePassword(currentPassword: String, newPassword: String) {
-        client.execute(
-            path = PASSWORD_CHANGE,
-            method = HttpMethod.POST,
-            body = client.encode(ChangePasswordRequest(currentPassword, newPassword)),
+        client.postForUnit(
+            PASSWORD_CHANGE,
+            ChangePasswordRequest(currentPassword, newPassword),
             auth = true,
             allowRefresh = false,
         )

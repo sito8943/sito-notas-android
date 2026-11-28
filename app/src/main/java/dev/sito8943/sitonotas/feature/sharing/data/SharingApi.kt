@@ -1,7 +1,7 @@
 package dev.sito8943.sitonotas.feature.sharing.data
 
-import dev.sito8943.sitonotas.core.network.HttpMethod
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.HttpMethod
+import dev.sito8943.kit.network.RestClient
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
@@ -40,17 +40,17 @@ class SharingApi(private val client: RestClient) : SharingEndpoints {
         client.patch("${shares(noteId)}/$userId", UpdateShareBody(permission))
 
     override suspend fun unshare(noteId: Long, userId: Long) {
-        client.request<Unit>("${shares(noteId)}/$userId", HttpMethod.DELETE, null, auth = true)
+        client.send<Unit>("${shares(noteId)}/$userId", HttpMethod.DELETE, auth = true)
     }
 
     override suspend fun getLink(noteId: Long): String? =
         client.get<NoteLinkDto>(link(noteId), auth = true).token
 
     override suspend fun createLink(noteId: Long): String? =
-        client.request<NoteLinkDto>(link(noteId), HttpMethod.POST, null, auth = true).token
+        client.send<NoteLinkDto>(link(noteId), HttpMethod.POST, auth = true).token
 
     override suspend fun removeLink(noteId: Long) {
-        client.request<Unit>(link(noteId), HttpMethod.DELETE, null, auth = true)
+        client.send<Unit>(link(noteId), HttpMethod.DELETE, auth = true)
     }
 
     /** No login needed; with a session the owner or a share recipient also gets the note id. */
@@ -64,7 +64,7 @@ class SharingApi(private val client: RestClient) : SharingEndpoints {
         client.get<UnseenSharesDto>("$NOTES/shared/unseen", auth = true).count
 
     override suspend fun markSeen() {
-        client.request<Unit>("$NOTES/shared/seen", HttpMethod.POST, null, auth = true)
+        client.send<Unit>("$NOTES/shared/seen", HttpMethod.POST, auth = true)
     }
 
     override suspend fun getNote(noteId: Long): SharedNoteDto =

@@ -1,7 +1,7 @@
 package dev.sito8943.sitonotas.core.sync
 
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.RestClient
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import kotlinx.serialization.builtins.ListSerializer

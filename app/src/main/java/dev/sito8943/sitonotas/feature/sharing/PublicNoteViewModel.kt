@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.feature.sharing
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.sito8943.sitonotas.core.network.ApiException
+import dev.sito8943.kit.network.ApiException
 import dev.sito8943.sitonotas.core.sync.ServerTime
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import dev.sito8943.sitonotas.feature.sharing.data.SharingEndpoints

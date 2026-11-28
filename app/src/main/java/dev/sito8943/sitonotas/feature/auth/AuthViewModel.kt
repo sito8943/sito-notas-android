@@ -3,8 +3,8 @@ package dev.sito8943.sitonotas.feature.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.sito8943.sitonotas.core.auth.SessionRepository
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.NetworkException
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.NetworkException
 import dev.sito8943.sitonotas.feature.auth.data.AuthApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

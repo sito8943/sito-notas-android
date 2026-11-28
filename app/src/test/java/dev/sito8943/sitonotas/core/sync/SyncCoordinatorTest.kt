@@ -4,7 +4,7 @@ import dev.sito8943.sitonotas.core.auth.AuthSession
 import dev.sito8943.sitonotas.core.auth.SessionState
 import dev.sito8943.sitonotas.core.data.NotesDatabase
 import dev.sito8943.sitonotas.core.data.VersionClock
-import dev.sito8943.sitonotas.core.network.NetworkException
+import dev.sito8943.kit.network.NetworkException
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

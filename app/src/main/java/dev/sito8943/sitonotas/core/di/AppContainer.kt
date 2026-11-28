@@ -10,7 +10,7 @@ import dev.sito8943.sitonotas.core.auth.SessionStore
 import dev.sito8943.sitonotas.core.data.NotesDatabase
 import dev.sito8943.sitonotas.core.data.VersionClock
 import dev.sito8943.sitonotas.core.network.ImageLoader
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.RestClient
 import dev.sito8943.sitonotas.core.settings.AppPreferences
 import dev.sito8943.sitonotas.core.sync.AccountGuard
 import dev.sito8943.sitonotas.core.sync.NotesApi
@@ -79,11 +79,21 @@ class AppContainer(context: Context) {
      * El ciclo cliente <-> sesion se rompe con thunks, como en SitoWallet.
      */
     private val authClient: RestClient by lazy {
-        RestClient(baseUrl = BuildConfig.AUTH_BASE_URL, json = json, tokens = { sessionRepository })
+        RestClient(
+            baseUrl = BuildConfig.AUTH_BASE_URL,
+            json = json,
+            tokens = { sessionRepository },
+            requestTimeoutSeconds = REQUEST_TIMEOUT_SECONDS,
+        )
     }
 
     private val notesClient: RestClient by lazy {
-        RestClient(baseUrl = BuildConfig.API_BASE_URL, json = json, tokens = { sessionRepository })
+        RestClient(
+            baseUrl = BuildConfig.API_BASE_URL,
+            json = json,
+            tokens = { sessionRepository },
+            requestTimeoutSeconds = REQUEST_TIMEOUT_SECONDS,
+        )
     }
 
     val authApi: AuthApi by lazy { AuthApi(authClient) }
@@ -208,4 +218,9 @@ class AppContainer(context: Context) {
         backup = notesBackup,
         files = backupFiles,
     )
+
+    private companion object {
+        /** SitoNotas always used 15 s (the kit's default is 20). */
+        const val REQUEST_TIMEOUT_SECONDS = 15L
+    }
 }

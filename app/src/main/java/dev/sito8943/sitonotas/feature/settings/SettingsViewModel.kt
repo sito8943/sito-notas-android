@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import dev.sito8943.sitonotas.core.auth.SessionRepository
 import dev.sito8943.sitonotas.core.auth.SessionState
 import dev.sito8943.sitonotas.core.data.entity.PendingStats
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.NetworkException
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.NetworkException
 import dev.sito8943.sitonotas.core.settings.AppLanguage
 import dev.sito8943.sitonotas.core.settings.AppPreferences
 import dev.sito8943.sitonotas.core.sync.SyncCoordinator

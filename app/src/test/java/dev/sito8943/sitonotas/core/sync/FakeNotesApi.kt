@@ -1,6 +1,6 @@
 package dev.sito8943.sitonotas.core.sync
 
-import dev.sito8943.sitonotas.core.network.ApiException
+import dev.sito8943.kit.network.ApiException
 
 /**
  * Servidor de mentira con estado: guarda lo que se le sube y lo devuelve al

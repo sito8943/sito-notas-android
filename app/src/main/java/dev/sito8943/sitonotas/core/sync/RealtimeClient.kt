@@ -1,8 +1,8 @@
 package dev.sito8943.sitonotas.core.sync
 
 import dev.sito8943.sitonotas.core.auth.SessionState
-import dev.sito8943.sitonotas.core.network.AuthTokenSupplier
-import dev.sito8943.sitonotas.core.network.RefreshOutcome
+import dev.sito8943.kit.network.AuthTokenSupplier
+import dev.sito8943.kit.network.RefreshOutcome
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
