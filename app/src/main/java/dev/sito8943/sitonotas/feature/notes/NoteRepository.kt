@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.feature.notes
 
 import androidx.room.withTransaction
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
+import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.sitonotas.core.data.entity.NoteEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged

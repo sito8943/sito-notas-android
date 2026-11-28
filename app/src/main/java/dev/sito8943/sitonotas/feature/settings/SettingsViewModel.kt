@@ -10,8 +10,8 @@ import dev.sito8943.kit.network.ApiException
 import dev.sito8943.kit.network.NetworkException
 import dev.sito8943.sitonotas.core.settings.AppLanguage
 import dev.sito8943.sitonotas.core.settings.AppPreferences
-import dev.sito8943.sitonotas.core.sync.SyncCoordinator
-import dev.sito8943.sitonotas.core.sync.SyncStatus
+import dev.sito8943.kit.sync.SyncCoordinator
+import dev.sito8943.kit.sync.SyncStatus
 import dev.sito8943.kit.auth.MIN_PASSWORD_LENGTH
 import dev.sito8943.kit.auth.AuthApi
 import dev.sito8943.sitonotas.feature.backup.ExportSummary
@@ -74,7 +74,7 @@ sealed interface BackupStatus {
 class SettingsViewModel(
     private val session: SessionRepository,
     private val preferences: AppPreferences,
-    private val syncCoordinator: SyncCoordinator,
+    private val syncCoordinator: SyncCoordinator<*>,
     pendingCount: Flow<PendingStats>,
     private val authApi: AuthApi,
     private val backup: NotesBackup,

@@ -6,8 +6,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sito8943.sitonotas.R
-import dev.sito8943.sitonotas.core.sync.SyncCoordinator
-import dev.sito8943.sitonotas.core.sync.SyncStatus
+import dev.sito8943.kit.sync.SyncCoordinator
+import dev.sito8943.kit.sync.SyncStatus
 import dev.sito8943.sitonotas.ui.elements.ButtonColor
 import dev.sito8943.sitonotas.ui.elements.ButtonVariant
 import dev.sito8943.sitonotas.ui.elements.NotesButton
@@ -20,7 +20,7 @@ import dev.sito8943.sitonotas.ui.theme.NotesTheme
  * descartarlos. No se cierra tocando fuera: descartar tiene que ser a proposito.
  */
 @Composable
-fun AccountSwitchDialog(coordinator: SyncCoordinator) {
+fun AccountSwitchDialog(coordinator: SyncCoordinator<*>) {
     val status by coordinator.status.collectAsStateWithLifecycle()
     val pending = (status as? SyncStatus.AccountSwitch)?.pending ?: return
 

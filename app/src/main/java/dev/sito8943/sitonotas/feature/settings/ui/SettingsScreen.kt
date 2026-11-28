@@ -29,7 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sito8943.sitonotas.BuildConfig
 import dev.sito8943.sitonotas.R
 import dev.sito8943.sitonotas.core.settings.AppLanguage
-import dev.sito8943.sitonotas.core.sync.SyncStatus
+import dev.sito8943.kit.sync.SyncStatus
 import dev.sito8943.sitonotas.feature.settings.BackupStatus
 import dev.sito8943.sitonotas.feature.settings.PasswordError
 import dev.sito8943.sitonotas.feature.settings.PasswordFormState

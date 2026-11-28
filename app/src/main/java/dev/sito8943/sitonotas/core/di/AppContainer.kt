@@ -8,16 +8,18 @@ import dev.sito8943.kit.auth.SessionRepository
 import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.kit.auth.SessionStore
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
+import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.sitonotas.core.network.ImageLoader
 import dev.sito8943.kit.network.RestClient
 import dev.sito8943.sitonotas.core.settings.AppPreferences
-import dev.sito8943.sitonotas.core.sync.AccountGuard
+import dev.sito8943.sitonotas.core.sync.SyncResult
+import dev.sito8943.sitonotas.core.sync.notesAccountGuard
+import dev.sito8943.sitonotas.core.sync.pendingChanges
 import dev.sito8943.sitonotas.core.sync.NotesApi
 import dev.sito8943.sitonotas.core.sync.ReorderApi
 import dev.sito8943.sitonotas.core.sync.ReorderSync
 import dev.sito8943.sitonotas.core.sync.RealtimeClient
-import dev.sito8943.sitonotas.core.sync.SyncCoordinator
+import dev.sito8943.kit.sync.SyncCoordinator
 import dev.sito8943.sitonotas.core.sync.SyncEngine
 import dev.sito8943.sitonotas.core.sync.SyncPull
 import dev.sito8943.sitonotas.core.sync.SyncPush
@@ -132,18 +134,19 @@ class AppContainer(context: Context) {
         )
     }
 
-    val syncCoordinator: SyncCoordinator by lazy {
+    val syncCoordinator: SyncCoordinator<SyncResult> by lazy {
+        val engine = SyncEngine(
+            push = SyncPush(database, notesApi),
+            pull = SyncPull(database, notesApi, preferences),
+            state = preferences,
+            extraSteps = listOf(reorderSync),
+        )
         SyncCoordinator(
-            engine = SyncEngine(
-                push = SyncPush(database, notesApi),
-                pull = SyncPull(database, notesApi, preferences),
-                state = preferences,
-                extraSteps = listOf(reorderSync),
-            ),
-            pendingStats = database.sync().observePendingStats(),
-            sessionState = sessionRepository.state,
+            sync = engine::sync,
+            pendingChanges = database.pendingChanges(),
+            userId = sessionRepository.userId,
             scope = applicationScope,
-            accountGuard = AccountGuard(database, preferences),
+            accountGuard = notesAccountGuard(database, preferences),
         )
     }
 

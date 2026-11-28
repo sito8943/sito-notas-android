@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.feature.notes
 
 import android.os.Looper
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
+import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.sitonotas.core.sync.inMemoryDatabase
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
 import kotlinx.coroutines.CoroutineScope

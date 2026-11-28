@@ -1,10 +1,10 @@
 package dev.sito8943.sitonotas.core.sync
 
-import dev.sito8943.kit.auth.AuthSession
-import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
+import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.kit.network.NetworkException
+import dev.sito8943.kit.sync.SyncCoordinator
+import dev.sito8943.kit.sync.SyncStatus
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +30,7 @@ class SyncCoordinatorTest {
     private lateinit var notes: NoteRepository
     private lateinit var api: FakeNotesApi
     private lateinit var scope: CoroutineScope
-    private val session = MutableStateFlow<SessionState>(SessionState.Guest)
+    private val userId = MutableStateFlow<Long?>(null)
 
     @Before
     fun setUp() {
@@ -46,12 +46,14 @@ class SyncCoordinatorTest {
         database.close()
     }
 
-    private fun coordinator(): SyncCoordinator {
+    /** SitoKit's coordinator wired like AppContainer, against Room and a fake server. */
+    private fun coordinator(): SyncCoordinator<SyncResult> {
         val state = InMemorySyncStateStore()
+        val engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state), state)
         return SyncCoordinator(
-            engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state), state),
-            pendingStats = database.sync().observePendingStats(),
-            sessionState = session,
+            sync = engine::sync,
+            pendingChanges = database.pendingChanges(),
+            userId = userId,
             scope = scope,
             debounceMillis = 50,
         ).also { it.start() }
@@ -62,7 +64,7 @@ class SyncCoordinatorTest {
     }
 
     private fun signIn() {
-        session.value = SessionState.Authenticated(AuthSession(1, "ana", "ana@example.com", "token"))
+        userId.value = 1L
     }
 
     @Test
