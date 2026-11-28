@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vistas de la lista, cuenta (registro, contraseña), privacidad e importar/exportar. -->
+<!-- Vistas de la lista, privacidad e importar/exportar. (Cuenta y contraseña: strings_kit.xml.) -->
 <resources>
-
-    <!-- Registro (sito-auth) -->
-    <string name="auth_error_password_too_short">La contraseña debe tener al menos 6 caracteres</string>
-    <string name="auth_error_passwords_differ">No coinciden las contraseñas</string>
-
-    <!-- Cambiar contraseña -->
-    <string name="settings_security">Seguridad</string>
-    <string name="settings_current_password">Contraseña actual</string>
-    <string name="settings_new_password">Contraseña nueva</string>
-    <string name="settings_repeat_password">Repetir contraseña</string>
-    <string name="settings_change_password">Cambiar contraseña</string>
-    <string name="settings_password_updated">Contraseña actualizada. Inicia sesión de nuevo.</string>
-    <string name="settings_password_wrong_current">La contraseña actual es incorrecta</string>
-    <string name="settings_password_failed">No se pudo cambiar la contraseña: %1$s</string>
 
     <!-- Privacidad -->
     <string name="settings_privacy">Privacidad</string>
