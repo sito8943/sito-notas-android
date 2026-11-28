@@ -19,21 +19,9 @@
     <string name="tab_settings">Ajustes</string>
 
     <!-- Login -->
-    <string name="auth_sign_in_title">Inicia sesión</string>
-    <string name="auth_sign_in_subtitle">Con la misma cuenta de Sito para sincronizar tus notas</string>
-    <string name="auth_email">Correo</string>
-    <string name="auth_password">Contraseña</string>
     <string name="auth_sign_in">Entrar</string>
-    <string name="auth_forgot_password">Olvidé mi contraseña</string>
-    <string name="auth_continue_without_account">Seguir sin cuenta</string>
-    <string name="auth_reset_sent">Si la cuenta existe, te enviamos un correo para cambiar la contraseña.</string>
-    <string name="auth_error_email_invalid">Escribe un correo válido</string>
     <string name="auth_error_password_required">Escribe tu contraseña</string>
-    <string name="auth_error_invalid_credentials">Correo o contraseña incorrectos</string>
-    <string name="auth_error_account_not_found">No hay ninguna cuenta con ese correo</string>
-    <string name="auth_error_invalid_input">El servidor rechazó esos datos</string>
     <string name="auth_error_network">No se pudo conectar con el servidor. Revisa la conexión.</string>
-    <string name="auth_error_unknown">Algo salió mal. Inténtalo de nuevo.</string>
     <string name="password_show">Mostrar contraseña</string>
     <string name="password_hide">Ocultar contraseña</string>
 

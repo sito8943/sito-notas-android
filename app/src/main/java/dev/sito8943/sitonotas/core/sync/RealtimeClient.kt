@@ -1,6 +1,6 @@
 package dev.sito8943.sitonotas.core.sync
 
-import dev.sito8943.sitonotas.core.auth.SessionState
+import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.kit.network.AuthTokenSupplier
 import dev.sito8943.kit.network.RefreshOutcome
 import java.util.concurrent.TimeUnit

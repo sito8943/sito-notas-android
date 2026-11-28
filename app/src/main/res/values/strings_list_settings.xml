@@ -3,18 +3,8 @@
 <resources>
 
     <!-- Registro (sito-auth) -->
-    <string name="auth_sign_up_title">Crear cuenta</string>
-    <string name="auth_sign_up_subtitle">La misma cuenta de Sito sirve para todas sus apps</string>
-    <string name="auth_sign_up">Crear cuenta</string>
-    <string name="auth_to_sign_up">¿No tienes cuenta? Regístrate</string>
-    <string name="auth_to_sign_in">¿Ya tienes cuenta? Inicia sesión</string>
-    <string name="auth_confirm_password">Repetir contraseña</string>
     <string name="auth_error_password_too_short">La contraseña debe tener al menos 6 caracteres</string>
     <string name="auth_error_passwords_differ">No coinciden las contraseñas</string>
-    <string name="auth_error_email_taken">Ya existe una cuenta con este correo electrónico</string>
-    <string name="auth_error_sign_up_disabled">El registro está desactivado en el servidor. Crea la cuenta más adelante o pide acceso.</string>
-    <string name="auth_error_too_many">Demasiados intentos. Espera un momento antes de volver a intentarlo.</string>
-    <string name="auth_sign_up_done">Cuenta creada. Revisa tu correo para confirmarla.</string>
 
     <!-- Cambiar contraseña -->
     <string name="settings_security">Seguridad</string>

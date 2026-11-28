@@ -1,7 +1,7 @@
 package dev.sito8943.sitonotas.core.sync
 
-import dev.sito8943.sitonotas.core.auth.AuthSession
-import dev.sito8943.sitonotas.core.auth.SessionState
+import dev.sito8943.kit.auth.AuthSession
+import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.core.data.NotesDatabase
 import dev.sito8943.sitonotas.core.data.VersionClock
 import dev.sito8943.kit.network.NetworkException

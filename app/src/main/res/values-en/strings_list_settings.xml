@@ -1,18 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="auth_sign_up_title">Create account</string>
-    <string name="auth_sign_up_subtitle">One Sito account works for all Sito apps</string>
-    <string name="auth_sign_up">Create account</string>
-    <string name="auth_to_sign_up">No account? Sign up</string>
-    <string name="auth_to_sign_in">Already registered? Sign in</string>
-    <string name="auth_confirm_password">Repeat password</string>
     <string name="auth_error_password_too_short">Password must be at least 6 characters</string>
     <string name="auth_error_passwords_differ">Passwords do not match</string>
-    <string name="auth_error_email_taken">An account with this email already exists</string>
-    <string name="auth_error_sign_up_disabled">Sign-up is turned off on the server. Create the account later or ask for access.</string>
-    <string name="auth_error_too_many">Too many attempts. Please wait a moment before trying again.</string>
-    <string name="auth_sign_up_done">Account created. Check your email to confirm it.</string>
 
     <string name="settings_security">Security</string>
     <string name="settings_current_password">Current password</string>

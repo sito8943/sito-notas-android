@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.feature.sharing
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.sito8943.sitonotas.core.auth.SessionState
+import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import dev.sito8943.sitonotas.feature.sharing.data.NoteShareDto
 import dev.sito8943.sitonotas.feature.sharing.data.SharePermission

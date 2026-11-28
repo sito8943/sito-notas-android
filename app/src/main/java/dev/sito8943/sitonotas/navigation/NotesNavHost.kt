@@ -1,5 +1,15 @@
 package dev.sito8943.sitonotas.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.ui.res.painterResource
+import dev.sito8943.sitonotas.ui.elements.NotesText
+import dev.sito8943.sitonotas.ui.foundations.Radius
+import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.sitonotas.ui.theme.NotesKitTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,10 +42,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import dev.sito8943.sitonotas.R
-import dev.sito8943.sitonotas.core.auth.SessionState
+import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.core.di.AppContainer
-import dev.sito8943.sitonotas.feature.auth.AuthViewModel
-import dev.sito8943.sitonotas.feature.auth.ui.AuthScreen
+import dev.sito8943.kit.auth.AuthViewModel
+import dev.sito8943.kit.ui.auth.AuthScreen
 import dev.sito8943.sitonotas.feature.categories.CategoriesViewModel
 import dev.sito8943.sitonotas.feature.categories.ui.CategoriesScreen
 import dev.sito8943.sitonotas.feature.notes.NoteEditorViewModel
@@ -289,14 +299,42 @@ private fun SignInDestination(
         if (session is SessionState.Authenticated) onDone()
     }
 
-    AuthScreen(
-        state = state,
-        onEmailChange = viewModel::onEmailChange,
-        onPasswordChange = viewModel::onPasswordChange,
-        onSubmit = viewModel::submit,
-        onForgotPassword = viewModel::forgotPassword,
-        onContinueWithoutAccount = onContinueWithoutAccount,
-        onConfirmPasswordChange = viewModel::onConfirmPasswordChange,
-        onToggleMode = viewModel::toggleMode,
-    )
+    val colors = NotesTheme.colors
+    NotesKitTheme {
+        AuthScreen(
+            state = state,
+            onEmailChange = viewModel::onEmailChange,
+            onPasswordChange = viewModel::onPasswordChange,
+            onConfirmPasswordChange = viewModel::onConfirmPasswordChange,
+            onSubmit = viewModel::submit,
+            onForgotPassword = viewModel::forgotPassword,
+            onToggleMode = viewModel::toggleMode,
+            onContinueWithoutAccount = onContinueWithoutAccount,
+            logo = painterResource(R.drawable.logo_glyph),
+            logoTint = colors.accent,
+            brandName = {
+                NotesText(
+                    text = stringResource(R.string.brand_name),
+                    style = NotesTheme.typography.display,
+                    color = colors.accent,
+                )
+            },
+            modifier = Modifier
+                .background(colors.background)
+                .safeDrawingPadding()
+                .imePadding(),
+            // Sin tarjeta, como la web: el formulario va directo sobre el fondo.
+            formContainer = { content ->
+                Column(
+                    modifier = Modifier.padding(top = spacing(4)),
+                    verticalArrangement = Arrangement.spacedBy(spacing(3)),
+                    content = content,
+                )
+            },
+            // En oscuro `primary` es un relleno: como texto se usa `accent`.
+            accentColor = colors.accent,
+            successColor = colors.positive,
+            buttonShape = Radius.fullShape,
+        )
+    }
 }

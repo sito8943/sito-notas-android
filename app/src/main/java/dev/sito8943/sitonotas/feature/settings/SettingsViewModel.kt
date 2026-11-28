@@ -3,8 +3,8 @@ package dev.sito8943.sitonotas.feature.settings
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.sito8943.sitonotas.core.auth.SessionRepository
-import dev.sito8943.sitonotas.core.auth.SessionState
+import dev.sito8943.kit.auth.SessionRepository
+import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.core.data.entity.PendingStats
 import dev.sito8943.kit.network.ApiException
 import dev.sito8943.kit.network.NetworkException
@@ -12,8 +12,8 @@ import dev.sito8943.sitonotas.core.settings.AppLanguage
 import dev.sito8943.sitonotas.core.settings.AppPreferences
 import dev.sito8943.sitonotas.core.sync.SyncCoordinator
 import dev.sito8943.sitonotas.core.sync.SyncStatus
-import dev.sito8943.sitonotas.feature.auth.MIN_PASSWORD_LENGTH
-import dev.sito8943.sitonotas.feature.auth.data.AuthApi
+import dev.sito8943.kit.auth.MIN_PASSWORD_LENGTH
+import dev.sito8943.kit.auth.AuthApi
 import dev.sito8943.sitonotas.feature.backup.ExportSummary
 import dev.sito8943.sitonotas.feature.backup.ImportSummary
 import dev.sito8943.sitonotas.feature.backup.InvalidBackupException
