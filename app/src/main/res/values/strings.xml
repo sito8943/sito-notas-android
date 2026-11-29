@@ -129,9 +129,9 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
-    <string name="settings_theme_system">Como el sistema</string>
+    <string name="settings_preferences">Preferencias</string>
+    <string name="settings_system_short">Sistema</string>
     <string name="settings_language">Idioma</string>
-    <string name="settings_language_system">Como el sistema</string>
     <string name="settings_language_es">Español</string>
     <string name="settings_language_en">English</string>
     <string name="settings_version">Versión %1$s</string>

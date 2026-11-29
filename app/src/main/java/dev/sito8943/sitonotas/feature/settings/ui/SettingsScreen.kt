@@ -26,6 +26,7 @@ import dev.sito8943.kit.ui.settings.SettingsDefaults
 import dev.sito8943.kit.ui.settings.SettingsDivider
 import dev.sito8943.kit.ui.settings.SettingsNote
 import dev.sito8943.kit.ui.settings.SettingsSection
+import dev.sito8943.kit.ui.settings.SettingsSegmentedRow
 import dev.sito8943.kit.ui.settings.SyncSection
 import dev.sito8943.sitonotas.BuildConfig
 import dev.sito8943.sitonotas.R
@@ -132,38 +133,39 @@ fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -> Unit) {
                         }
                     }
 
-                    SettingsSection(stringResource(R.string.settings_theme)) {
-                        ThemePreference.entries.forEachIndexed { index, theme ->
-                            if (index > 0) SettingsDivider()
-                            SettingsChoiceRow(
-                                title = stringResource(
-                                    when (theme) {
+                    // Same rule in every Sito app: 2–3 short options are segmented, longer lists use radios.
+                    SettingsSection(stringResource(R.string.settings_preferences)) {
+                        SettingsSegmentedRow(
+                            title = stringResource(R.string.settings_theme),
+                            options = ThemePreference.entries,
+                            selected = state.theme,
+                            label = {
+                                stringResource(
+                                    when (it) {
                                         ThemePreference.LIGHT -> R.string.settings_theme_light
                                         ThemePreference.DARK -> R.string.settings_theme_dark
-                                        ThemePreference.SYSTEM -> R.string.settings_theme_system
+                                        ThemePreference.SYSTEM -> R.string.settings_system_short
                                     },
-                                ),
-                                selected = state.theme == theme,
-                                onClick = { viewModel.setTheme(theme) },
-                            )
-                        }
-                    }
-
-                    SettingsSection(stringResource(R.string.settings_language)) {
-                        listOf(null, AppLanguage.SPANISH, AppLanguage.ENGLISH).forEachIndexed { index, language ->
-                            if (index > 0) SettingsDivider()
-                            SettingsChoiceRow(
-                                title = stringResource(
-                                    when (language) {
-                                        null -> R.string.settings_language_system
+                                )
+                            },
+                            onSelect = viewModel::setTheme,
+                        )
+                        SettingsDivider()
+                        SettingsSegmentedRow(
+                            title = stringResource(R.string.settings_language),
+                            options = listOf(null, AppLanguage.SPANISH, AppLanguage.ENGLISH),
+                            selected = state.language,
+                            label = {
+                                stringResource(
+                                    when (it) {
+                                        null -> R.string.settings_system_short
                                         AppLanguage.SPANISH -> R.string.settings_language_es
                                         AppLanguage.ENGLISH -> R.string.settings_language_en
                                     },
-                                ),
-                                selected = state.language == language,
-                                onClick = { viewModel.setLanguage(language) },
-                            )
-                        }
+                                )
+                            },
+                            onSelect = viewModel::setLanguage,
+                        )
                     }
 
                     // `PrivacySettings` de la web: indecisa se muestra como "No permitidas".
