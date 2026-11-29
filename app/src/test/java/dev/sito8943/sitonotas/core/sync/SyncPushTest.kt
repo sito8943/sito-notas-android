@@ -1,8 +1,8 @@
 package dev.sito8943.sitonotas.core.sync
 
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
-import dev.sito8943.sitonotas.core.network.ApiException
+import dev.sito8943.kit.sync.VersionClock
+import dev.sito8943.kit.network.ApiException
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import kotlinx.coroutines.runBlocking

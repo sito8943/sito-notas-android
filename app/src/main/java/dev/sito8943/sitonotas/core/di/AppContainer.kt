@@ -3,26 +3,28 @@ package dev.sito8943.sitonotas.core.di
 import android.content.Context
 import android.net.Uri
 import dev.sito8943.sitonotas.BuildConfig
-import dev.sito8943.sitonotas.core.auth.AndroidKeystoreSessionStore
-import dev.sito8943.sitonotas.core.auth.SessionRepository
-import dev.sito8943.sitonotas.core.auth.SessionState
-import dev.sito8943.sitonotas.core.auth.SessionStore
+import dev.sito8943.kit.auth.AndroidKeystoreSessionStore
+import dev.sito8943.kit.auth.SessionRepository
+import dev.sito8943.kit.auth.SessionState
+import dev.sito8943.kit.auth.SessionStore
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
+import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.sitonotas.core.network.ImageLoader
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.RestClient
 import dev.sito8943.sitonotas.core.settings.AppPreferences
-import dev.sito8943.sitonotas.core.sync.AccountGuard
+import dev.sito8943.sitonotas.core.sync.SyncResult
+import dev.sito8943.sitonotas.core.sync.notesAccountGuard
+import dev.sito8943.sitonotas.core.sync.pendingChanges
 import dev.sito8943.sitonotas.core.sync.NotesApi
 import dev.sito8943.sitonotas.core.sync.ReorderApi
 import dev.sito8943.sitonotas.core.sync.ReorderSync
 import dev.sito8943.sitonotas.core.sync.RealtimeClient
-import dev.sito8943.sitonotas.core.sync.SyncCoordinator
+import dev.sito8943.kit.sync.SyncCoordinator
 import dev.sito8943.sitonotas.core.sync.SyncEngine
 import dev.sito8943.sitonotas.core.sync.SyncPull
 import dev.sito8943.sitonotas.core.sync.SyncPush
-import dev.sito8943.sitonotas.feature.auth.AuthViewModel
-import dev.sito8943.sitonotas.feature.auth.data.AuthApi
+import dev.sito8943.kit.auth.AuthViewModel
+import dev.sito8943.kit.auth.AuthApi
 import dev.sito8943.sitonotas.feature.categories.CategoriesViewModel
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
 import dev.sito8943.sitonotas.feature.notes.NoteEditorViewModel
@@ -71,7 +73,18 @@ class AppContainer(context: Context) {
 
     val preferences: AppPreferences by lazy { AppPreferences(appContext) }
 
-    private val sessionStore: SessionStore by lazy { AndroidKeystoreSessionStore(appContext, json) }
+    /**
+     * Nombres de siempre: otro archivo o alias se leeria como "sin sesion" y
+     * echaria a quien actualiza la app.
+     */
+    private val sessionStore: SessionStore by lazy {
+        AndroidKeystoreSessionStore(
+            appContext,
+            json,
+            preferencesName = "sitonotas.encrypted_session",
+            keyAlias = "sitonotas.session",
+        )
+    }
 
     /**
      * Dos clientes, una sesion: sito-auth y la API de notas son hosts
@@ -79,14 +92,27 @@ class AppContainer(context: Context) {
      * El ciclo cliente <-> sesion se rompe con thunks, como en SitoWallet.
      */
     private val authClient: RestClient by lazy {
-        RestClient(baseUrl = BuildConfig.AUTH_BASE_URL, json = json, tokens = { sessionRepository })
+        RestClient(
+            baseUrl = BuildConfig.AUTH_BASE_URL,
+            json = json,
+            tokens = { sessionRepository },
+            requestTimeoutSeconds = REQUEST_TIMEOUT_SECONDS,
+        )
     }
 
     private val notesClient: RestClient by lazy {
-        RestClient(baseUrl = BuildConfig.API_BASE_URL, json = json, tokens = { sessionRepository })
+        RestClient(
+            baseUrl = BuildConfig.API_BASE_URL,
+            json = json,
+            tokens = { sessionRepository },
+            requestTimeoutSeconds = REQUEST_TIMEOUT_SECONDS,
+        )
     }
 
-    val authApi: AuthApi by lazy { AuthApi(authClient) }
+    /** El enlace del correo de recuperacion lo completa la web de notas (`AppRoute.UpdatePassword`). */
+    val authApi: AuthApi by lazy {
+        AuthApi(authClient, passwordResetRedirectTo = "https://notas.sito8943.com/auth/update-password")
+    }
 
     val sessionRepository: SessionRepository by lazy {
         SessionRepository(store = sessionStore, api = { authApi }, scope = applicationScope)
@@ -108,18 +134,19 @@ class AppContainer(context: Context) {
         )
     }
 
-    val syncCoordinator: SyncCoordinator by lazy {
+    val syncCoordinator: SyncCoordinator<SyncResult> by lazy {
+        val engine = SyncEngine(
+            push = SyncPush(database, notesApi),
+            pull = SyncPull(database, notesApi, preferences),
+            state = preferences,
+            extraSteps = listOf(reorderSync),
+        )
         SyncCoordinator(
-            engine = SyncEngine(
-                push = SyncPush(database, notesApi),
-                pull = SyncPull(database, notesApi, preferences),
-                state = preferences,
-                extraSteps = listOf(reorderSync),
-            ),
-            pendingStats = database.sync().observePendingStats(),
-            sessionState = sessionRepository.state,
+            sync = engine::sync,
+            pendingChanges = database.pendingChanges(),
+            userId = sessionRepository.userId,
             scope = applicationScope,
-            accountGuard = AccountGuard(database, preferences),
+            accountGuard = notesAccountGuard(database, preferences),
         )
     }
 
@@ -208,4 +235,9 @@ class AppContainer(context: Context) {
         backup = notesBackup,
         files = backupFiles,
     )
+
+    private companion object {
+        /** SitoNotas always used 15 s (the kit's default is 20). */
+        const val REQUEST_TIMEOUT_SECONDS = 15L
+    }
 }

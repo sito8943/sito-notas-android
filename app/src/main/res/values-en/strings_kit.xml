@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SitoKit texts in Sito Notas' wording (see values/strings_kit.xml). -->
+<resources>
+    <!-- Sign in (sito-auth) -->
+    <string name="kit_auth_sign_in_title">Sign in</string>
+    <string name="kit_auth_sign_in_subtitle">Use your Sito account to sync your notes</string>
+    <string name="kit_auth_sign_up_title">Create account</string>
+    <string name="kit_auth_sign_up_subtitle">One Sito account works for all Sito apps</string>
+    <string name="kit_auth_email">Email</string>
+    <string name="kit_auth_password">Password</string>
+    <string name="kit_auth_confirm_password">Repeat password</string>
+    <string name="kit_auth_show_password">Show password</string>
+    <string name="kit_auth_hide_password">Hide password</string>
+    <string name="kit_auth_sign_in">Sign in</string>
+    <string name="kit_auth_sign_up">Create account</string>
+    <string name="kit_auth_to_sign_up">No account? Sign up</string>
+    <string name="kit_auth_to_sign_in">Already registered? Sign in</string>
+    <string name="kit_auth_forgot_password">Forgot my password</string>
+    <string name="kit_auth_continue_without_account">Continue without an account</string>
+    <string name="kit_auth_local_first_hint">Without an account your notes stay on this phone only.</string>
+    <string name="kit_auth_reset_sent">If the account exists, we sent you an email to change the password.</string>
+    <string name="kit_auth_error_email_invalid">Enter a valid email address</string>
+    <string name="kit_auth_error_password_required">Enter your password</string>
+    <string name="kit_auth_error_password_too_short">Password must be at least %1$d characters</string>
+    <string name="kit_auth_error_passwords_differ">Passwords do not match</string>
+    <string name="kit_auth_error_invalid_credentials">Wrong email or password</string>
+    <string name="kit_auth_error_account_not_found">No account found for that email</string>
+    <string name="kit_auth_error_invalid_input">The server rejected those details</string>
+    <string name="kit_auth_error_network">Could not reach the server. Check your connection.</string>
+    <string name="kit_auth_error_email_taken">An account with this email already exists</string>
+    <string name="kit_auth_error_sign_up_disabled">Sign-up is turned off on the server. Create the account later or ask for access.</string>
+    <string name="kit_auth_error_too_many">Too many attempts. Please wait a moment before trying again.</string>
+    <string name="kit_auth_error_unknown">Something went wrong. Try again.</string>
+
+    <string name="kit_cancel">Cancel</string>
+
+    <!-- Account switch -->
+    <string name="kit_account_switch_title">Changes from another account</string>
+    <plurals name="kit_account_switch_message">
+        <item quantity="one">There is %d change from the previous account that was not uploaded. Upload it to this account or discard it?</item>
+        <item quantity="other">There are %d changes from the previous account that were not uploaded. Upload them to this account or discard them?</item>
+    </plurals>
+    <string name="kit_account_switch_upload">Upload to this account</string>
+    <string name="kit_account_switch_discard">Discard</string>
+
+    <!-- Settings: account, sync, security -->
+    <string name="kit_settings_account">Account</string>
+    <string name="kit_settings_no_account">No account: notes are stored on this phone only.</string>
+    <string name="kit_settings_signed_in_as">Signed in as %1$s</string>
+    <string name="kit_settings_sign_out">Sign out</string>
+    <string name="kit_settings_sign_out_message">Your notes stay on this phone.</string>
+    <string name="kit_settings_sign_out_pending">There are unsynced changes. They stay on this phone and will upload when you sign in again.</string>
+    <string name="kit_settings_sync">Sync</string>
+    <string name="kit_settings_sync_now">Sync now</string>
+    <string name="kit_settings_sync_idle">Not synced in this session yet.</string>
+    <string name="kit_settings_sync_running">Syncing…</string>
+    <string name="kit_settings_sync_ok">Everything is synced.</string>
+    <string name="kit_settings_sync_offline">Offline. It will sync when there is a connection.</string>
+    <string name="kit_settings_sync_failed">Could not sync: %1$s</string>
+    <string name="kit_settings_sync_last">Last sync: %1$s</string>
+    <string name="kit_settings_sync_nothing_pending">Nothing pending to upload.</string>
+    <plurals name="kit_settings_sync_pending">
+        <item quantity="one">%d change pending upload</item>
+        <item quantity="other">%d changes pending upload</item>
+    </plurals>
+    <string name="kit_settings_sync_account_switch">Waiting for a decision about the other account\'s changes.</string>
+    <string name="kit_settings_security">Security</string>
+    <string name="kit_settings_security_hint">The password of your Sito account, shared by every Sito app.</string>
+    <string name="kit_settings_current_password">Current password</string>
+    <string name="kit_settings_new_password">New password</string>
+    <string name="kit_settings_repeat_password">Repeat password</string>
+    <string name="kit_settings_change_password">Change password</string>
+    <string name="kit_settings_password_wrong_current">Current password is incorrect</string>
+    <string name="kit_settings_password_updated">Password updated. Sign in again.</string>
+    <string name="kit_settings_password_failed">Could not change the password: %1$s</string>
+</resources>

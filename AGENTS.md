@@ -14,14 +14,17 @@ Rules (inherited from SitoWallet):
 - Do not invent backend URLs, DTOs, endpoints or ordering rules.
 - Inspect Git state before editing. If there are changes that are not yours, ask.
 - Do not overwrite or discard existing work.
-- Keep scope: native Android, one Gradle module (`app`).
+- Keep scope: native Android, one Gradle module (`app`) plus the shared
+  `../SitoKit` (composite build). Auth, HTTP client, sync coordinator and the
+  settings/sign-in UI live there: change them in the kit, keeping FocusHabit
+  building (SitoKit/README.md "Rule").
 
 Architecture:
 
 - Room is the local source of truth. The UI observes `Flow`s from DAOs through
   repositories; no in-memory cache on top of Room. Composables never touch a DAO.
-- `core/data` is the only layer touching Room; `core/network` the only one doing
-  HTTP; `core/sync` orchestrates and knows no screens; `core/di/AppContainer` is
+- `core/data` is the only layer touching Room; the kit `RestClient` (and
+  `core/network/ImageLoader`, `RealtimeClient`) the only ones doing HTTP; `core/sync` orchestrates and knows no screens; `core/di/AppContainer` is
   the only dependency root (no Hilt, no Retrofit).
 - The local `id` and `remoteId` are different identities. PATCH/DELETE always
   target `remoteId`. Never fake a successful push the server did not confirm.

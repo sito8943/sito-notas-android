@@ -18,22 +18,7 @@
     <string name="tab_trash">Papelera</string>
     <string name="tab_settings">Ajustes</string>
 
-    <!-- Login -->
-    <string name="auth_sign_in_title">Inicia sesión</string>
-    <string name="auth_sign_in_subtitle">Con la misma cuenta de Sito para sincronizar tus notas</string>
-    <string name="auth_email">Correo</string>
-    <string name="auth_password">Contraseña</string>
-    <string name="auth_sign_in">Entrar</string>
-    <string name="auth_forgot_password">Olvidé mi contraseña</string>
-    <string name="auth_continue_without_account">Seguir sin cuenta</string>
-    <string name="auth_reset_sent">Si la cuenta existe, te enviamos un correo para cambiar la contraseña.</string>
-    <string name="auth_error_email_invalid">Escribe un correo válido</string>
-    <string name="auth_error_password_required">Escribe tu contraseña</string>
-    <string name="auth_error_invalid_credentials">Correo o contraseña incorrectos</string>
-    <string name="auth_error_account_not_found">No hay ninguna cuenta con ese correo</string>
-    <string name="auth_error_invalid_input">El servidor rechazó esos datos</string>
-    <string name="auth_error_network">No se pudo conectar con el servidor. Revisa la conexión.</string>
-    <string name="auth_error_unknown">Algo salió mal. Inténtalo de nuevo.</string>
+    <!-- Campo de contraseña -->
     <string name="password_show">Mostrar contraseña</string>
     <string name="password_hide">Ocultar contraseña</string>
 
@@ -141,42 +126,13 @@
 
     <!-- Ajustes -->
     <string name="settings_title">Ajustes</string>
-    <string name="settings_account">Cuenta</string>
-    <string name="settings_no_account">Sin cuenta: las notas se guardan solo en este teléfono.</string>
-    <string name="settings_signed_in_as">Sesión iniciada como %1$s</string>
-    <string name="settings_sign_out">Cerrar sesión</string>
-    <string name="settings_sign_out_message">Las notas se quedan en este teléfono.</string>
-    <string name="settings_sign_out_pending">Hay cambios sin sincronizar. Se quedan en este teléfono y se subirán cuando vuelvas a entrar.</string>
-    <string name="settings_sync">Sincronización</string>
-    <string name="settings_sync_now">Sincronizar ahora</string>
-    <string name="settings_sync_idle">Aún no se ha sincronizado en esta sesión.</string>
-    <string name="settings_sync_running">Sincronizando…</string>
-    <string name="settings_sync_ok">Todo sincronizado.</string>
-    <string name="settings_sync_offline">Sin conexión. Se sincronizará cuando haya red.</string>
-    <string name="settings_sync_failed">No se pudo sincronizar: %1$s</string>
-    <string name="settings_sync_last">Última sincronización: %1$s</string>
-    <string name="settings_sync_nothing_pending">Nada pendiente de subir.</string>
-    <plurals name="settings_sync_pending">
-        <item quantity="one">%d cambio pendiente de subir</item>
-        <item quantity="many">%d cambios pendientes de subir</item>
-        <item quantity="other">%d cambios pendientes de subir</item>
-    </plurals>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
-    <string name="settings_theme_system">Como el sistema</string>
+    <string name="settings_preferences">Preferencias</string>
+    <string name="settings_system_short">Sistema</string>
     <string name="settings_language">Idioma</string>
-    <string name="settings_language_system">Como el sistema</string>
     <string name="settings_language_es">Español</string>
     <string name="settings_language_en">English</string>
     <string name="settings_version">Versión %1$s</string>
-    <string name="settings_sync_account_switch">Esperando a decidir qué hacer con los cambios de la otra cuenta.</string>
-    <string name="account_switch_title">Cambios de otra cuenta</string>
-    <plurals name="account_switch_message">
-        <item quantity="one">Hay %d cambio sin subir de la cuenta anterior. ¿Lo subes a esta cuenta o lo descartas?</item>
-        <item quantity="many">Hay %d cambios sin subir de la cuenta anterior. ¿Los subes a esta cuenta o los descartas?</item>
-        <item quantity="other">Hay %d cambios sin subir de la cuenta anterior. ¿Los subes a esta cuenta o los descartas?</item>
-    </plurals>
-    <string name="account_switch_upload">Subir a esta cuenta</string>
-    <string name="account_switch_discard">Descartar</string>
 </resources>

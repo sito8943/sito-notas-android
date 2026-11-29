@@ -13,6 +13,11 @@ SitoWallet.
 
 ## Setup
 
+Needs [SitoKit](https://github.com/sito8943/SitoKit) cloned next to this repo
+(`../SitoKit`, with its own `local.properties`): the session, HTTP client,
+sync coordinator, sign-in screen and settings cells come from it as a Gradle
+composite build.
+
 ```bash
 cp local.properties.example local.properties   # set sdk.dir, backend URLs
 ./gradlew assembleDebug

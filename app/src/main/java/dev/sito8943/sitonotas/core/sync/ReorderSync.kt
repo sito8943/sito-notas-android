@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.core.sync
 
 import androidx.room.withTransaction
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.RestClient
 
 /**
  * Orden manual pendiente de subir. Guarda ids **locales** (de arriba abajo):

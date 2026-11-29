@@ -1,6 +1,6 @@
 package dev.sito8943.sitonotas.feature.sharing
 
-import dev.sito8943.sitonotas.core.auth.SessionState
+import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.feature.sharing.data.SharingEndpoints
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

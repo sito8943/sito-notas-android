@@ -4,8 +4,8 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.sito8943.sitonotas.feature.categories.Category
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.NetworkException
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.NetworkException
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
 import dev.sito8943.sitonotas.feature.notes.images.ImagePrepareException
 import dev.sito8943.sitonotas.feature.notes.images.ImageUploadError

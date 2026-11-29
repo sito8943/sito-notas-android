@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos de SitoKit con la redaccion de Sito Notas. El kit trae el ingles en
+    `values` y el español en `values-es`, al reves que esta app: sin estos
+    overrides, un telefono en otro idioma (frances...) veria la app en español
+    y las pantallas del kit en ingles. Cada `kit_*` usado va aqui (español) y
+    en values-en/strings_kit.xml (ingles).
+
+    values-es/strings_kit.xml es una COPIA EXACTA de este archivo: un telefono
+    en español elige `values-es` antes que `values`, y ahi el kit trae su
+    propia redaccion. Al cambiar uno, cambiar el otro.
+-->
+<resources>
+    <!-- Login (sito-auth) -->
+    <string name="kit_auth_sign_in_title">Inicia sesión</string>
+    <string name="kit_auth_sign_in_subtitle">Con la misma cuenta de Sito para sincronizar tus notas</string>
+    <string name="kit_auth_sign_up_title">Crear cuenta</string>
+    <string name="kit_auth_sign_up_subtitle">La misma cuenta de Sito sirve para todas sus apps</string>
+    <string name="kit_auth_email">Correo</string>
+    <string name="kit_auth_password">Contraseña</string>
+    <string name="kit_auth_confirm_password">Repetir contraseña</string>
+    <string name="kit_auth_show_password">Mostrar contraseña</string>
+    <string name="kit_auth_hide_password">Ocultar contraseña</string>
+    <string name="kit_auth_sign_in">Entrar</string>
+    <string name="kit_auth_sign_up">Crear cuenta</string>
+    <string name="kit_auth_to_sign_up">¿No tienes cuenta? Regístrate</string>
+    <string name="kit_auth_to_sign_in">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="kit_auth_forgot_password">Olvidé mi contraseña</string>
+    <string name="kit_auth_continue_without_account">Seguir sin cuenta</string>
+    <string name="kit_auth_local_first_hint">Sin cuenta, tus notas se quedan solo en este teléfono.</string>
+    <string name="kit_auth_reset_sent">Si la cuenta existe, te enviamos un correo para cambiar la contraseña.</string>
+    <string name="kit_auth_error_email_invalid">Escribe un correo válido</string>
+    <string name="kit_auth_error_password_required">Escribe tu contraseña</string>
+    <string name="kit_auth_error_password_too_short">La contraseña debe tener al menos %1$d caracteres</string>
+    <string name="kit_auth_error_passwords_differ">No coinciden las contraseñas</string>
+    <string name="kit_auth_error_invalid_credentials">Correo o contraseña incorrectos</string>
+    <string name="kit_auth_error_account_not_found">No hay ninguna cuenta con ese correo</string>
+    <string name="kit_auth_error_invalid_input">El servidor rechazó esos datos</string>
+    <string name="kit_auth_error_network">No se pudo conectar con el servidor. Revisa la conexión.</string>
+    <string name="kit_auth_error_email_taken">Ya existe una cuenta con este correo electrónico</string>
+    <string name="kit_auth_error_sign_up_disabled">El registro está desactivado en el servidor. Crea la cuenta más adelante o pide acceso.</string>
+    <string name="kit_auth_error_too_many">Demasiados intentos. Espera un momento antes de volver a intentarlo.</string>
+    <string name="kit_auth_error_unknown">Algo salió mal. Inténtalo de nuevo.</string>
+
+    <string name="kit_cancel">Cancelar</string>
+
+    <!-- Cambio de cuenta -->
+    <string name="kit_account_switch_title">Cambios de otra cuenta</string>
+    <plurals name="kit_account_switch_message">
+        <item quantity="one">Hay %d cambio sin subir de la cuenta anterior. ¿Lo subes a esta cuenta o lo descartas?</item>
+        <item quantity="many">Hay %d cambios sin subir de la cuenta anterior. ¿Los subes a esta cuenta o los descartas?</item>
+        <item quantity="other">Hay %d cambios sin subir de la cuenta anterior. ¿Los subes a esta cuenta o los descartas?</item>
+    </plurals>
+    <string name="kit_account_switch_upload">Subir a esta cuenta</string>
+    <string name="kit_account_switch_discard">Descartar</string>
+
+    <!-- Ajustes: cuenta, sincronización, seguridad -->
+    <string name="kit_settings_account">Cuenta</string>
+    <string name="kit_settings_no_account">Sin cuenta: las notas se guardan solo en este teléfono.</string>
+    <string name="kit_settings_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="kit_settings_sign_out">Cerrar sesión</string>
+    <string name="kit_settings_sign_out_message">Las notas se quedan en este teléfono.</string>
+    <string name="kit_settings_sign_out_pending">Hay cambios sin sincronizar. Se quedan en este teléfono y se subirán cuando vuelvas a entrar.</string>
+    <string name="kit_settings_sync">Sincronización</string>
+    <string name="kit_settings_sync_now">Sincronizar ahora</string>
+    <string name="kit_settings_sync_idle">Aún no se ha sincronizado en esta sesión.</string>
+    <string name="kit_settings_sync_running">Sincronizando…</string>
+    <string name="kit_settings_sync_ok">Todo sincronizado.</string>
+    <string name="kit_settings_sync_offline">Sin conexión. Se sincronizará cuando haya red.</string>
+    <string name="kit_settings_sync_failed">No se pudo sincronizar: %1$s</string>
+    <string name="kit_settings_sync_last">Última sincronización: %1$s</string>
+    <string name="kit_settings_sync_nothing_pending">Nada pendiente de subir.</string>
+    <plurals name="kit_settings_sync_pending">
+        <item quantity="one">%d cambio pendiente de subir</item>
+        <item quantity="many">%d cambios pendientes de subir</item>
+        <item quantity="other">%d cambios pendientes de subir</item>
+    </plurals>
+    <string name="kit_settings_sync_account_switch">Esperando a decidir qué hacer con los cambios de la otra cuenta.</string>
+    <string name="kit_settings_security">Seguridad</string>
+    <string name="kit_settings_security_hint">La contraseña de tu cuenta de Sito, la misma en todas las apps de Sito.</string>
+    <string name="kit_settings_current_password">Contraseña actual</string>
+    <string name="kit_settings_new_password">Contraseña nueva</string>
+    <string name="kit_settings_repeat_password">Repetir contraseña</string>
+    <string name="kit_settings_change_password">Cambiar contraseña</string>
+    <string name="kit_settings_password_wrong_current">La contraseña actual es incorrecta</string>
+    <string name="kit_settings_password_updated">Contraseña actualizada. Inicia sesión de nuevo.</string>
+    <string name="kit_settings_password_failed">No se pudo cambiar la contraseña: %1$s</string>
+</resources>

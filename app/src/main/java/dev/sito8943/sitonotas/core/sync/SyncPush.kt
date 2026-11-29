@@ -4,7 +4,7 @@ import dev.sito8943.sitonotas.core.data.NotesDatabase
 import dev.sito8943.sitonotas.core.data.entity.CategoryEntity
 import dev.sito8943.sitonotas.core.data.entity.NoteEntity
 import dev.sito8943.sitonotas.core.data.entity.newClientId
-import dev.sito8943.sitonotas.core.network.ApiException
+import dev.sito8943.kit.network.ApiException
 
 /** Cuanto subio una pasada. */
 data class PushResult(

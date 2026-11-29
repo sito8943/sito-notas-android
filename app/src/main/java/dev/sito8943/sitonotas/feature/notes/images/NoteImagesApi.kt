@@ -1,7 +1,7 @@
 package dev.sito8943.sitonotas.feature.notes.images
 
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.RestClient
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.RestClient
 
 /** Sube imagenes de notas. Interfaz para probar el ViewModel sin red. */
 fun interface NoteImageUploader {

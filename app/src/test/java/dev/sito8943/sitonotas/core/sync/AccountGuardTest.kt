@@ -1,7 +1,8 @@
 package dev.sito8943.sitonotas.core.sync
 
+import dev.sito8943.kit.sync.AccountGuard
 import dev.sito8943.sitonotas.core.data.NotesDatabase
-import dev.sito8943.sitonotas.core.data.VersionClock
+import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import kotlinx.coroutines.runBlocking
@@ -38,7 +39,7 @@ class AccountGuardTest {
         api = FakeNotesApi()
         state = InMemorySyncStateStore()
         engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state), state)
-        guard = AccountGuard(database, state)
+        guard = notesAccountGuard(database, state)
     }
 
     @After

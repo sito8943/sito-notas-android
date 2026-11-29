@@ -1,7 +1,7 @@
 # SitoNotas — Project context
 
 Native Android port of the Sito Notes web app (`apps/notes`), offline-first.
-Architecture, versions, auth and design system copied from `../SitoWallet`
+Architecture, versions and design system copied from `../SitoWallet`
 (Wallet* components renamed Notes*).
 
 ## Identity and config
@@ -19,13 +19,13 @@ Architecture, versions, auth and design system copied from `../SitoWallet`
 | Path | Responsibility |
 |---|---|
 | `SitoNotasApplication`, `MainActivity` | Restore session, start sync; theme/locale root; foreground → `requestSync()` |
-| `core/di/AppContainer` | Manual DI. Two `RestClient`s (auth + notes) sharing one `SessionRepository` |
-| `core/auth`, `core/network` | Copied from SitoWallet: encrypted session, single-flight refresh, refresh-on-401 |
-| `core/data` | Room: `notes`, `categories`, `note_categories`; DAOs; `VersionClock` |
-| `core/sync` | `NotesApi`, `SyncPush`, `SyncPull`, `SyncEngine`, `SyncCoordinator`, `AccountGuard`, `RealtimeClient` (STOMP) |
+| `core/di/AppContainer` | Manual DI. Two kit `RestClient`s (auth + notes, 15 s timeout) sharing one kit `SessionRepository` |
+| SitoKit (`../SitoKit`, composite build) | `kit.network` (`RestClient`, errors), `kit.auth` (encrypted session `sitonotas.encrypted_session` / alias `sitonotas.session`, single-flight refresh, `AuthApi`, `AuthViewModel`, `PasswordChange`), `kit.sync` (`SyncCoordinator`, `AccountGuard`, `VersionClock`), `kit.ui` (`AuthScreen`, settings cells) |
+| `core/network` | `ImageLoader` (note images) |
+| `core/data` | Room: `notes`, `categories`, `note_categories`; DAOs |
+| `core/sync` | `NotesApi`, `SyncPush`, `SyncPull`, `SyncEngine`, `NotesAccountData` (kit `AccountGuard` on Room), `RealtimeClient` (STOMP) |
 | `core/settings` | DataStore: theme, language, pull cursor per user, last sync |
 | `core/model` | Search and category-name rules ported from the web |
-| `feature/auth` | Sign in, forgot password, continue without account (no sign-up) |
 | `feature/notes` | List (search, favorites/category filters), editor with autosave. `editor/`: rich-text editor over Markdown (one block per line, original syntax kept byte for byte), formatting toolbar, Markdown source mode |
 | `feature/sharing` | Online only, no Room: share with users (`/notes/{id}/shares`), public link (`/notes/{id}/link`, `/public/notes/{token}`), "Compartidas conmigo" (`/notes/shared`, unseen badge), shared note view/edit (`GET`/`PATCH /notes/{id}`), deep link `https://share.notes.sito8943.com/<token>` |
 | `feature/categories`, `feature/trash`, `feature/settings` | Their screens and ViewModels |
@@ -77,7 +77,7 @@ A row is **pending** when: `remote_id IS NULL` (create), `dirty` (PATCH),
 
 Optional `extraSteps` (`SyncStep`) run between push notes and pull notes.
 
-Account switch (`AccountGuard`, inside the coordinator mutex): the owner of the
+Account switch (kit `AccountGuard` + `NotesAccountData`, inside the coordinator mutex): the owner of the
 synced data is stored. Local-only rows go to the first account. Another account
 signing in wipes the previous account's synced rows and resets cursors; if the
 previous account left pending changes, sync waits on `SyncStatus.AccountSwitch`
@@ -87,7 +87,7 @@ Conflict rule: on pull, a pending local row is skipped (local wins, it gets
 pushed); otherwise the server overwrites it. `dirty` is cleared only if
 `local_version` did not change while the request was in flight.
 
-`SyncCoordinator` triggers: pending changes (debounce 1.5 s, only when count > 0),
+Kit `SyncCoordinator<SyncResult>` triggers: pending changes (debounce 1.5 s, only when count > 0),
 sign-in, app foreground (`MainActivity.onStart`), manual "Sincronizar ahora".
 A mutex serializes runs. Failures are shown (offline vs server) and retried on
 the next trigger. No WorkManager.

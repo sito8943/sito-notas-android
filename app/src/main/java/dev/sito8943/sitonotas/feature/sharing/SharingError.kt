@@ -2,8 +2,8 @@ package dev.sito8943.sitonotas.feature.sharing
 
 import androidx.annotation.StringRes
 import dev.sito8943.sitonotas.R
-import dev.sito8943.sitonotas.core.network.ApiException
-import dev.sito8943.sitonotas.core.network.NetworkException
+import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.network.NetworkException
 
 /** Why an online sharing request failed, as the UI tells it. */
 enum class SharingError {
