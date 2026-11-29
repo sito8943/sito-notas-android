@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 — 2026-11-29
+
+### Changes
+
+- Network, account, sign-in screen, settings cells and the sync coordinator now
+  come from the shared library SitoKit (`sito8943/SitoKit`, composite build:
+  clone it next to this repo as `../SitoKit`). Same session, same data, same
+  sync for users (`2c3e459`, `9e76fd2`, `692cbc4`, `7de210e`, `a277cb2`).
+- Settings: sections with titles over cards; theme and language as segmented
+  buttons under "Preferencias" (`a277cb2`, `f8394c9`).
+- Sign-in screen: hint that without an account notes stay on this phone.
+- Debug builds show "Sito Notas Dev" in the launcher (`858f571`).
+
+### Fixes
+
+- Leaving the sign-in screen mid-request no longer writes an error into a
+  closed screen; a sync failure without message shows the error type instead
+  of an empty text (from SitoKit).
+
 ## 0.2.0 — 2026-11-28
 
 ### Features
