@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./build/**)",
+      "Read(./.gradle/**)",
+      "Read(./.kotlin/**)",
+      "Read(./app/build/**)",
+      "Read(**/build/**)",
+      "Read(./dist/**)",
+      "Read(**/*.apk)",
+      "Read(**/*.aab)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(./keystore.properties)",
+      "Read(./local.properties)",
+      "Read(**/.cxx/**)",
+      "Read(./.idea/**)",
+      "Read(./gradle/wrapper/**)"
+    ]
+  }
+}
