@@ -9,6 +9,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -39,13 +41,26 @@ class SharedNotesViewModel(
     private var loadJob: Job? = null
 
     init {
-        refresh()
+        // Follow the session, not a one-shot read: at cold start it is still
+        // `Loading` (disk not read), and a sign-in from this screen must load
+        // the list too. Only the kind matters; token refreshes don't reload.
+        viewModelScope.launch {
+            session.map { it::class }.distinctUntilChanged().collect { refresh() }
+        }
     }
 
     fun refresh() {
-        if (session.value !is SessionState.Authenticated) {
-            _state.value = SharedNotesUiState(loading = false, needsAccount = true)
-            return
+        when (session.value) {
+            SessionState.Loading -> {
+                _state.update { it.copy(loading = true, needsAccount = false) }
+                return
+            }
+            SessionState.Guest -> {
+                loadJob?.cancel()
+                _state.value = SharedNotesUiState(loading = false, needsAccount = true)
+                return
+            }
+            is SessionState.Authenticated -> Unit
         }
         if (loadJob?.isActive == true) return
         _state.update { it.copy(loading = true, error = null, needsAccount = false) }
