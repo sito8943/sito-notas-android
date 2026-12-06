@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 — 2026-12-06
+
+### Fixes
+
+- "Compartidas conmigo" loads on its own when the app starts signed in; before,
+  it showed the sign-in prompt (no refresh button) because the session was
+  still being read from disk (`ec41527`).
+- Bottom bar labels stay on one line; "Compartidas" no longer wraps on narrow
+  phones or large font sizes (`ff2b3e5`).
+
 ## 0.3.0 — 2026-11-29
 
 ### Changes
