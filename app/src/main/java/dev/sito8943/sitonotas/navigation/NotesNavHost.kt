@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.navigation
 
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -146,9 +148,17 @@ fun NotesNavHost(
                                 }
                             },
                             label = {
+                                val labelStyle = NotesTheme.typography.caption
+                                // One line: "Compartidas" wrapped on narrow phones with 5 tabs.
                                 androidx.compose.material3.Text(
                                     stringResource(tab.label),
-                                    style = NotesTheme.typography.caption,
+                                    style = labelStyle,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    autoSize = TextAutoSize.StepBased(
+                                        minFontSize = 8.sp,
+                                        maxFontSize = labelStyle.fontSize,
+                                    ),
                                 )
                             },
                             colors = NavigationBarItemDefaults.colors(
