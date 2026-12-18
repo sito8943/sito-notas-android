@@ -85,4 +85,26 @@
     <string name="kit_settings_password_wrong_current">La contraseña actual es incorrecta</string>
     <string name="kit_settings_password_updated">Contraseña actualizada. Inicia sesión de nuevo.</string>
     <string name="kit_settings_password_failed">No se pudo cambiar la contraseña: %1$s</string>
+
+    <!-- Estados de UI, progreso de sincronización -->
+    <string name="kit_loading">Cargando</string>
+    <string name="kit_retry">Reintentar</string>
+    <string name="kit_copy">Copiar</string>
+    <string name="kit_copied">Copiado</string>
+    <string name="kit_error_id">ID del error: %1$s</string>
+    <string name="kit_sync_sending">Enviando %1$d de %2$d</string>
+    <string name="kit_sync_receiving">Recibiendo cambios…</string>
+    <plurals name="kit_sync_partial">
+        <item quantity="one">%d cambio no se sincronizó</item>
+        <item quantity="many">%d cambios no se sincronizaron</item>
+        <item quantity="other">%d cambios no se sincronizaron</item>
+    </plurals>
+    <string name="kit_sync_failed_plain">No se pudo sincronizar. Tus cambios están a salvo en este teléfono.</string>
+    <string name="kit_sync_banner_offline">Sin conexión. Tus cambios se subirán cuando vuelvas a tener red.</string>
+    <string name="kit_sync_banner_server">El servidor no pudo recibir tus cambios. Inténtalo de nuevo en un momento.</string>
+    <plurals name="kit_sync_banner_partial">
+        <item quantity="one">%1$d de %2$d cambio no se pudo enviar. Se queda en este teléfono.</item>
+        <item quantity="many">%1$d de %2$d cambios no se pudieron enviar. Se quedan en este teléfono.</item>
+        <item quantity="other">%1$d de %2$d cambios no se pudieron enviar. Se quedan en este teléfono.</item>
+    </plurals>
 </resources>
