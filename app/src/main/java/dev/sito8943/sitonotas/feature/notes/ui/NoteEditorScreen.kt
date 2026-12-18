@@ -62,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -468,13 +469,21 @@ private fun ImageUploadStatus(progress: ImageUploadProgress?, error: ImageUpload
             )
             val fraction = progress.progress
             if (fraction == null) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = colors.accent, trackColor = colors.border)
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth().clip(Radius.smShape),
+                    color = colors.accent,
+                    trackColor = colors.border,
+                    strokeCap = StrokeCap.Butt,
+                )
             } else {
                 LinearProgressIndicator(
                     progress = { fraction },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().clip(Radius.smShape),
                     color = colors.accent,
                     trackColor = colors.border,
+                    strokeCap = StrokeCap.Butt,
+                    gapSize = 0.dp,
+                    drawStopIndicator = {},
                 )
             }
         } else if (error != null) {

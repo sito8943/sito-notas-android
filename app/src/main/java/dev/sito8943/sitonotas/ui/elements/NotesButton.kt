@@ -70,7 +70,7 @@ fun NotesButton(
         onClick = onClick,
         modifier = modifier.defaultMinSize(minHeight = MIN_HEIGHT),
         enabled = isEnabled,
-        shape = Radius.fullShape,
+        shape = Radius.mdShape,
         border = border,
         contentPadding = PaddingValues(horizontal = spacing(5), vertical = spacing(2)),
         elevation = null,

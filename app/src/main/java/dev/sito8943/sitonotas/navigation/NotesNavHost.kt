@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.annotation.DrawableRes
-import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -29,6 +28,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -133,18 +136,41 @@ fun NotesNavHost(
                                 BadgedBox(
                                     badge = {
                                         if (tab.route == SharedRoute && unseenShared > 0) {
-                                            Badge(containerColor = NotesTheme.colors.accent) {
-                                                androidx.compose.material3.Text(unseenShared.toString())
+                                            Box(
+                                                modifier = Modifier
+                                                    .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
+                                                    .clip(Radius.smShape)
+                                                    .background(NotesTheme.colors.accent)
+                                                    .padding(horizontal = 4.dp),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                androidx.compose.material3.Text(
+                                                    unseenShared.toString(),
+                                                    style = NotesTheme.typography.caption.copy(fontSize = 10.sp),
+                                                    color = Color.White,
+                                                    maxLines = 1,
+                                                )
                                             }
                                         }
                                     },
                                 ) {
-                                    FaIcon(
-                                        tab.icon,
-                                        contentDescription = null,
-                                        tint = if (selected) NotesTheme.colors.accent else NotesTheme.colors.textMuted,
-                                        size = 20.dp,
-                                    )
+                                    // Indicador de 8 dp: el de M3 es una pastilla y no admite forma.
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(Radius.mdShape)
+                                            .background(
+                                                if (selected) NotesTheme.colors.accent.copy(alpha = 0.12f) else Color.Transparent,
+                                            )
+                                            .padding(horizontal = 20.dp, vertical = 4.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        FaIcon(
+                                            tab.icon,
+                                            contentDescription = null,
+                                            tint = if (selected) NotesTheme.colors.accent else NotesTheme.colors.textMuted,
+                                            size = 20.dp,
+                                        )
+                                    }
                                 }
                             },
                             label = {
@@ -166,7 +192,7 @@ fun NotesNavHost(
                                 selectedTextColor = NotesTheme.colors.accent,
                                 unselectedIconColor = NotesTheme.colors.textMuted,
                                 unselectedTextColor = NotesTheme.colors.textMuted,
-                                indicatorColor = NotesTheme.colors.accent.copy(alpha = 0.12f),
+                                indicatorColor = Color.Transparent,
                             ),
                         )
                     }
@@ -344,7 +370,7 @@ private fun SignInDestination(
             // En oscuro `primary` es un relleno: como texto se usa `accent`.
             accentColor = colors.accent,
             successColor = colors.positive,
-            buttonShape = Radius.fullShape,
+            buttonShape = Radius.mdShape,
         )
     }
 }

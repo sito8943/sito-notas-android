@@ -144,14 +144,14 @@ fun FilterTab(
     }
 }
 
-/** Pastilla roja con el numero, como `tabs-tab-count` de la web. */
+/** Cuadrado de 4 dp rojo con el numero, como `tabs-tab-count` de la web. */
 @Composable
 private fun CountBadge(count: Int) {
     Box(
         modifier = Modifier
             .heightIn(min = 20.dp)
             .widthIn(min = 20.dp)
-            .clip(CircleShape)
+            .clip(Radius.smShape)
             .background(NotesTheme.colors.negative)
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
