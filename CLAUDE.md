@@ -15,4 +15,5 @@ Native Android client of Sito Notes, offline-first. The web app is the product s
 - `docs/PENDING.md` pending work. `PROJECT_CONTEXT.md` has structure + sync design (read on demand, only for sync/structure work).
 
 ## Specifics
+- UI: shared rules "Shapes: no pills" and "UI states" in the `sito-android` skill; this app's audits and steps in `plans/PLAN-no-pills.md` and `plans/ui-states.md`.
 - Before changing anything read: `PROJECT_CONTEXT.md`, backend contract `../../servers/notes` (controllers, DTOs, requests), web `../../apps/notes/src/features/notes`. Rules inherited from SitoWallet.
