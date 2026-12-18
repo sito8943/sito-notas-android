@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.feature.notes.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.NoteCardsSkeleton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +47,7 @@ fun NotesScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val filters = state.filters
     val colors = NotesTheme.colors
+    val showSkeleton = rememberDelayedVisibility(state.loading)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Page(
@@ -108,6 +111,7 @@ fun NotesScreen(
             }
 
             when {
+                showSkeleton -> NoteCardsSkeleton()
                 state.loading -> Unit
                 state.notes.isEmpty() && state.totalNotes == 0 -> EmptyState(
                     title = stringResource(R.string.notes_empty),

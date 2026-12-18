@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.feature.sharing.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.NoteCardsSkeleton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,6 +44,7 @@ fun SharedNotesScreen(
     onSignIn: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val showSkeleton = rememberDelayedVisibility(state.loading && state.notes.isEmpty())
     val colors = NotesTheme.colors
 
     Page(
@@ -73,6 +76,7 @@ fun SharedNotesScreen(
                 )
             }
             state.error != null && state.notes.isEmpty() -> SharingErrorState(state.error!!, onRetry = viewModel::refresh)
+            showSkeleton -> NoteCardsSkeleton()
             state.loading && state.notes.isEmpty() -> Unit
             state.notes.isEmpty() -> EmptyState(stringResource(R.string.shared_empty), icon = R.drawable.fa_user_group)
             else -> LazyColumn(

@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.feature.trash.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.RowsSkeleton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,12 +44,14 @@ import dev.sito8943.sitonotas.ui.theme.NotesTheme
 fun TrashScreen(viewModel: TrashViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = NotesTheme.colors
+    val showSkeleton = rememberDelayedVisibility(state.loading)
 
     Page(
         title = stringResource(R.string.trash_title),
         description = stringResource(R.string.trash_hint),
     ) {
         when {
+            showSkeleton -> RowsSkeleton()
             state.loading -> Unit
             state.notes.isEmpty() -> EmptyState(
                 title = stringResource(R.string.trash_empty),

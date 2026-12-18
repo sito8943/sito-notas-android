@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.feature.sharing.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.NoteBodySkeleton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,6 +65,7 @@ fun SharedNoteScreen(
     onOpenLocal: (Long) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val showSkeleton = rememberDelayedVisibility(state.loading)
     val colors = NotesTheme.colors
 
     LaunchedEffect(state.openLocalId) {
@@ -101,6 +104,7 @@ fun SharedNoteScreen(
             onBack = leave,
         )
         when {
+            showSkeleton -> NoteBodySkeleton(Modifier.weight(1f))
             state.loading -> Box(Modifier.weight(1f))
             state.loadError != null -> SharingErrorState(state.loadError!!, onRetry = viewModel::load)
             else -> {
