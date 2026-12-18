@@ -5,6 +5,8 @@ import dev.sito8943.sitonotas.core.data.entity.CategoryEntity
 import dev.sito8943.sitonotas.core.data.entity.NoteEntity
 import dev.sito8943.sitonotas.core.data.entity.newClientId
 import dev.sito8943.kit.network.ApiException
+import dev.sito8943.kit.sync.SyncPhase
+import dev.sito8943.kit.sync.SyncReporter
 
 /** Cuanto subio una pasada. */
 data class PushResult(
@@ -16,7 +18,32 @@ data class PushResult(
     val notesTrashed: Int = 0,
     val notesRestored: Int = 0,
     val notesDeleted: Int = 0,
-)
+    /** Filas que el servidor rechazo una a una; siguen pendientes en local. */
+    val failed: Int = 0,
+) {
+    /** Cambios que se intentaron subir (los que fallaron incluidos). */
+    val total: Int
+        get() = categoriesCreated + categoriesUpdated + categoriesDeleted +
+            notesCreated + notesUpdated + notesTrashed + notesRestored + notesDeleted
+}
+
+/** Avance de la subida para [SyncReporter]: "12 de 40". */
+class PushProgress(private val total: Int, private val reporter: SyncReporter) {
+    private var done = 0
+
+    fun start() = reporter.report(SyncPhase.SENDING, 0, total)
+
+    fun advance(count: Int) {
+        if (count <= 0) return
+        done += count
+        // Una alta con favorita se relee como edicion: nunca pasar del total.
+        reporter.report(SyncPhase.SENDING, done.coerceAtMost(total), total)
+    }
+
+    companion object {
+        val None = PushProgress(0, SyncReporter.None)
+    }
+}
 
 /**
  * Sube lo pendiente. Categorias **antes** que notas: una nota referencia sus
@@ -39,7 +66,13 @@ class SyncPush(
         return pushNotes(categoryResult)
     }
 
-    suspend fun pushCategories(base: PushResult = PushResult()): PushResult {
+    /** Cuantos cambios hay por subir ahora (para "12 de 40"). */
+    suspend fun pendingTotal(): Int =
+        categories.getPendingCreates().size + categories.getPendingUpdates().size + categories.getPendingPurges().size +
+            notes.getPendingCreates().size + notes.getPendingUpdates().size + notes.getPendingTrash().size +
+            notes.getPendingRestores().size + notes.getPendingPurges().size
+
+    suspend fun pushCategories(base: PushResult = PushResult(), progress: PushProgress = PushProgress.None): PushResult {
         // Altas.
         val creates = categories.getPendingCreates()
         if (creates.isNotEmpty()) {
@@ -48,11 +81,12 @@ class SyncPush(
             creates.zip(ids).forEach { (row, remoteId) ->
                 categories.markCreated(row.id, remoteId, row.localVersion)
             }
+            progress.advance(creates.size)
         }
 
         // Ediciones.
         val updates = categories.getPendingUpdates()
-        updateWithFallback(
+        val categoriesFailed = updateWithFallback(
             rows = updates,
             batch = { rows -> api.updateCategories(rows.map { it.toUpdateBody() }) },
             remoteIdOf = { it.remoteId },
@@ -60,22 +94,25 @@ class SyncPush(
             onUpdated = { row -> categories.markUpdated(row.id, row.localVersion) },
             onGone = { row -> categories.unlinkRemote(row.id, newClientId()) },
         )
+        progress.advance(updates.size)
 
         // Borrados definitivos (la web no tiene papelera de categorias).
         val purges = categories.getPendingPurges()
         if (purges.isNotEmpty()) {
             api.deleteCategoriesPermanently(purges.mapNotNull { it.remoteId })
             categories.deleteByIds(purges.map { it.id })
+            progress.advance(purges.size)
         }
 
         return base.copy(
             categoriesCreated = creates.size,
             categoriesUpdated = updates.size,
             categoriesDeleted = purges.size,
+            failed = base.failed + categoriesFailed,
         )
     }
 
-    suspend fun pushNotes(base: PushResult = PushResult()): PushResult {
+    suspend fun pushNotes(base: PushResult = PushResult(), progress: PushProgress = PushProgress.None): PushResult {
         val remoteCategoryIds = categories.getAll()
             .filter { it.remoteId != null && !it.purged }
             .associate { it.id to it.remoteId!! }
@@ -102,11 +139,12 @@ class SyncPush(
                     stillDirty = note.favorite || refs.missing,
                 )
             }
+            progress.advance(creates.size)
         }
 
         // Ediciones (se releen: las altas con favorita acaban de quedar aqui).
         val updates = notes.getPendingUpdates()
-        updateWithFallback(
+        val notesFailed = updateWithFallback(
             rows = updates,
             batch = { rows -> api.updateNotes(rows.map { it.toUpdateBody(remoteCategoryIds) }) },
             remoteIdOf = { it.remoteId },
@@ -118,17 +156,20 @@ class SyncPush(
                 if (row.deletedAt != null) notes.deleteByIds(listOf(row.id)) else notes.unlinkRemote(row.id, newClientId())
             },
         )
+        progress.advance(updates.size)
 
         // Papelera y restauracion: el backend ignora ids ajenos o inexistentes.
         val trash = notes.getPendingTrash()
         if (trash.isNotEmpty()) {
             api.trashNotes(trash.mapNotNull { it.remoteId })
             notes.markRemoteDeleted(trash.map { it.id }, deleted = true)
+            progress.advance(trash.size)
         }
         val restores = notes.getPendingRestores()
         if (restores.isNotEmpty()) {
             api.restoreNotes(restores.mapNotNull { it.remoteId })
             notes.markRemoteDeleted(restores.map { it.id }, deleted = false)
+            progress.advance(restores.size)
         }
 
         // Borrado definitivo: solo despues de que el servidor la tenga en la
@@ -137,9 +178,11 @@ class SyncPush(
         if (purges.isNotEmpty()) {
             api.deleteNotesPermanently(purges.mapNotNull { it.remoteId })
             notes.deleteByIds(purges.map { it.id })
+            progress.advance(purges.size)
         }
 
         return base.copy(
+            failed = base.failed + notesFailed,
             notesCreated = creates.size,
             notesUpdated = updates.size,
             notesTrashed = trash.size,
@@ -158,6 +201,10 @@ class SyncPush(
      *   tumba el lote entero; se reintenta una a una para aislarla.
      *
      * En los dos casos la fila desaparecida va a [onGone].
+     *
+     * Una fila que el servidor rechaza sola (400, 5xx) no tumba a las demas:
+     * se cuenta, sigue pendiente y la pasada continua. Devuelve cuantas fallaron.
+     * Sin red (no `ApiException`) se corta como siempre.
      */
     private suspend fun <T> updateWithFallback(
         rows: List<T>,
@@ -166,26 +213,27 @@ class SyncPush(
         single: suspend (T) -> Unit,
         onUpdated: suspend (T) -> Unit,
         onGone: suspend (T) -> Unit,
-    ) {
-        if (rows.isEmpty()) return
+    ): Int {
+        if (rows.isEmpty()) return 0
         try {
             val updated = batch(rows)?.toSet()
             rows.forEach { row ->
                 if (updated == null || remoteIdOf(row) in updated) onUpdated(row) else onGone(row)
             }
-            return
+            return 0
         } catch (error: ApiException) {
             if (error.status != HTTP_NOT_FOUND) throw error
         }
+        var failed = 0
         for (row in rows) {
             try {
                 single(row)
                 onUpdated(row)
             } catch (error: ApiException) {
-                if (error.status != HTTP_NOT_FOUND) throw error
-                onGone(row)
+                if (error.status == HTTP_NOT_FOUND) onGone(row) else failed++
             }
         }
+        return failed
     }
 
     private class CategoryRefs(val remoteIds: List<Long>, val missing: Boolean)

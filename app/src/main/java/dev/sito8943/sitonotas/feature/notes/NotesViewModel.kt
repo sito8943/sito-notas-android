@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.sito8943.sitonotas.core.model.SearchText
 import dev.sito8943.sitonotas.feature.categories.Category
+import dev.sito8943.kit.sync.SyncStatus
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
+import dev.sito8943.sitonotas.feature.sync.SyncMarker
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -42,7 +44,14 @@ class NotesViewModel(
     categories: CategoryRepository,
     /** Todas las notas activas en el orden nuevo (ids locales, de arriba abajo). */
     private val reorder: suspend (List<Long>) -> Unit,
+    syncStatus: StateFlow<SyncStatus> = MutableStateFlow(SyncStatus.Idle),
 ) : ViewModel() {
+
+    /** Marcador persistente de la barra mientras la sincronizacion falla. */
+    val syncMarker: StateFlow<SyncMarker?> = syncStatus
+        .map(SyncMarker::of)
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
     private val filters = MutableStateFlow(NoteFilters())
 

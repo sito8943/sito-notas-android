@@ -31,6 +31,9 @@ class FakeNotesApi : NotesEndpoints {
     /** Hace fallar una llamada concreta (por nombre de [calls]). */
     var failOn: Map<String, Exception> = emptyMap()
 
+    /** Notas que `updateNote` rechaza una a una con 422 (el lote no las distingue). */
+    val rejectedNoteIds = mutableSetOf<Long>()
+
     private fun call(name: String) {
         calls += name
         failOn[name]?.let { throw it }
@@ -153,6 +156,7 @@ class FakeNotesApi : NotesEndpoints {
 
     override suspend fun updateNote(body: UpdateNoteBody) {
         call("updateNote")
+        if (body.id in rejectedNoteIds) throw ApiException(422)
         if (body.id !in notes) throw ApiException(404)
         updateNoteRow(body)
     }

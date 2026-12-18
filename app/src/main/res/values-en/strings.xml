@@ -23,6 +23,12 @@
     <string name="notes_filter_favorites">Favorites</string>
     <string name="notes_new">New note</string>
     <string name="notes_empty">No notes yet</string>
+    <plurals name="sync_marker_partial">
+        <item quantity="one">%d change failed to sync</item>
+        <item quantity="other">%d changes failed to sync</item>
+    </plurals>
+    <string name="sync_marker_failed">Could not sync</string>
+    <string name="sync_marker_open">Open sync settings</string>
     <string name="notes_empty_body">Write the first one; it is saved on this phone.</string>
     <string name="notes_empty_filtered">No notes match</string>
     <string name="notes_empty_filtered_query">Search: “%1$s”</string>

@@ -100,6 +100,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -> Unit) {
                             lastSyncAt = state.lastSyncAt,
                             pending = state.pending,
                             onSyncNow = viewModel::syncNow,
+                            onRetry = viewModel::syncNow,
                             syncIcon = { RowIcon(R.drawable.fa_rotate) },
                         )
                     }

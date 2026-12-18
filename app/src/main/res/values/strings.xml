@@ -31,6 +31,13 @@
     <string name="notes_manage_categories">Editar categorías</string>
     <string name="notes_new">Nueva nota</string>
     <string name="notes_empty">Aún no hay notas</string>
+    <plurals name="sync_marker_partial">
+        <item quantity="one">%d cambio no se sincronizó</item>
+        <item quantity="many">%d cambios no se sincronizaron</item>
+        <item quantity="other">%d cambios no se sincronizaron</item>
+    </plurals>
+    <string name="sync_marker_failed">No se pudo sincronizar</string>
+    <string name="sync_marker_open">Abrir ajustes de sincronización</string>
     <string name="notes_empty_body">Escribe la primera y se guarda en este teléfono.</string>
     <string name="notes_empty_filtered">Ninguna nota coincide</string>
     <string name="notes_empty_filtered_query">Búsqueda: «%1$s»</string>

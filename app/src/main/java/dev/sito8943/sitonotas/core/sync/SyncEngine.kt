@@ -1,5 +1,9 @@
 package dev.sito8943.sitonotas.core.sync
 
+import dev.sito8943.kit.sync.PartialSyncException
+import dev.sito8943.kit.sync.SyncPhase
+import dev.sito8943.kit.sync.SyncReporter
+
 /** Resultado de una sincronizacion completa. */
 data class SyncResult(
     val push: PushResult,
@@ -22,6 +26,11 @@ data class SyncResult(
  *    recoger lo que el servidor decide al crear (posicion, fechas).
  * 5. Tombstones de notas: lo borrado para siempre en otro sitio.
  *
+
+ * Si el servidor rechaza filas sueltas al subir, la pasada sigue (bajar lo
+ * nuevo no depende de eso) y al final lanza [PartialSyncException]: quedan
+ * pendientes en local y el coordinador lo marca como fallo parcial.
+ *
  * No hay concurrencia aqui: la serializa `SyncCoordinator`.
  */
 class SyncEngine(
@@ -32,15 +41,18 @@ class SyncEngine(
     private val extraSteps: List<SyncStep> = emptyList(),
     private val now: () -> Long = System::currentTimeMillis,
 ) {
-    suspend fun sync(userId: Long): SyncResult {
+    suspend fun sync(userId: Long, reporter: SyncReporter = SyncReporter.None): SyncResult {
         pull.resetStaleCursors(userId)
         val pulledCategories = pull.syncCategories(userId)
-        val categoriesPushed = push.pushCategories()
-        val pushed = push.pushNotes(categoriesPushed)
+        val progress = PushProgress(push.pendingTotal(), reporter).also { it.start() }
+        val categoriesPushed = push.pushCategories(progress = progress)
+        val pushed = push.pushNotes(categoriesPushed, progress)
         extraSteps.forEach { it.run(userId) }
+        reporter.report(SyncPhase.RECEIVING, 0, 0)
         val pulledNotes = pull.pullNotes(userId)
         val notesRemoved = pull.pullNoteTombstones(userId)
         state.setLastSyncAt(now())
+        if (pushed.failed > 0) throw PartialSyncException(failed = pushed.failed, total = pushed.total)
         return SyncResult(pushed, pulledCategories, pulledNotes, notesRemoved)
     }
 }

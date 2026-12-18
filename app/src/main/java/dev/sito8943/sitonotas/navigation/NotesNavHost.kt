@@ -234,6 +234,7 @@ fun NotesNavHost(
                         onOpenNote = { navController.navigate(NoteEditorRoute(it)) },
                         onNewNote = { navController.navigate(NoteEditorRoute()) },
                         onManageCategories = { navController.navigateToTab(CategoriesRoute) },
+                        onOpenSyncSettings = { navController.navigateToTab(SettingsRoute) },
                     )
                 }
                 composable<NoteEditorRoute> { entry ->

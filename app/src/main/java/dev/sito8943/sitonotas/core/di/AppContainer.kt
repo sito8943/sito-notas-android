@@ -142,7 +142,7 @@ class AppContainer(context: Context) {
             extraSteps = listOf(reorderSync),
         )
         SyncCoordinator(
-            sync = engine::sync,
+            syncWithProgress = engine::sync,
             pendingChanges = database.pendingChanges(),
             userId = sessionRepository.userId,
             scope = applicationScope,
@@ -197,6 +197,7 @@ class AppContainer(context: Context) {
         notes = noteRepository,
         categories = categoryRepository,
         reorder = reorderSync::reorder,
+        syncStatus = syncCoordinator.status,
     )
 
     fun createNoteEditorViewModel(noteId: Long?) = NoteEditorViewModel(
