@@ -94,4 +94,28 @@ class NotesBackupTest {
         assertThrows(InvalidBackupException::class.java) { runBlocking { backup.import("hola") } }
         assertThrows(InvalidBackupException::class.java) { runBlocking { backup.import("{}") } }
     }
+
+    @Test
+    fun `import and export report done of total notes`() = runBlocking {
+        val notes = NoteRepository(database, clock)
+        notes.create("Uno", "")
+        notes.create("Dos", "")
+        notes.create("Tres", "")
+
+        val exported = mutableListOf<Pair<Int, Int>>()
+        val (text, _) = backup.export { done, total -> exported += done to total }
+        assertEquals(listOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), exported)
+
+        val other = inMemoryDatabase()
+        try {
+            val imported = mutableListOf<Pair<Int, Int>>()
+            NotesBackup(other, VersionClock(), json).import(text) { done, total -> imported += done to total }
+            assertEquals(0 to 3, imported.first())
+            assertEquals(3 to 3, imported.last())
+            assertTrue(imported.all { it.second == 3 })
+            assertEquals(imported.map { it.first }, imported.map { it.first }.sorted())
+        } finally {
+            other.close()
+        }
+    }
 }
