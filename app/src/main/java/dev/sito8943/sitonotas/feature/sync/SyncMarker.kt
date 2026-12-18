@@ -10,13 +10,13 @@ sealed interface SyncMarker {
     /** Algunos cambios no subieron; [failed] de ellos. */
     data class Partial(val failed: Int) : SyncMarker
 
-    /** La pasada entera fallo (sin red o servidor). */
+    /** La pasada entera fallo por el servidor. Sin red no hay marca: no es un error. */
     data object Failed : SyncMarker
 
     companion object {
         fun of(status: SyncStatus): SyncMarker? = when (status) {
             is SyncStatus.PartialFailure -> Partial(status.failed)
-            is SyncStatus.Failed -> Failed
+            is SyncStatus.Failed -> if (status.offline) null else Failed
             else -> null
         }
     }
