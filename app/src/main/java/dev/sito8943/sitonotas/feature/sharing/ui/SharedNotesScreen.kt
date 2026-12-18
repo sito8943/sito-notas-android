@@ -75,7 +75,7 @@ fun SharedNotesScreen(
                     color = ButtonColor.PRIMARY,
                 )
             }
-            state.error != null && state.notes.isEmpty() -> SharingErrorState(state.error!!, onRetry = viewModel::refresh)
+            state.error != null && state.notes.isEmpty() -> SharingErrorState(state.error!!, onRetry = viewModel::refresh, errorId = state.errorId)
             showSkeleton -> NoteCardsSkeleton()
             state.loading && state.notes.isEmpty() -> Unit
             state.notes.isEmpty() -> EmptyState(stringResource(R.string.shared_empty), icon = R.drawable.fa_user_group)

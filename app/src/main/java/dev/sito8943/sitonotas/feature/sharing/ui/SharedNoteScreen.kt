@@ -106,7 +106,7 @@ fun SharedNoteScreen(
         when {
             showSkeleton -> NoteBodySkeleton(Modifier.weight(1f))
             state.loading -> Box(Modifier.weight(1f))
-            state.loadError != null -> SharingErrorState(state.loadError!!, onRetry = viewModel::load)
+            state.loadError != null -> SharingErrorState(state.loadError!!, onRetry = viewModel::load, errorId = state.loadErrorId)
             else -> {
                 Column(
                     modifier = Modifier

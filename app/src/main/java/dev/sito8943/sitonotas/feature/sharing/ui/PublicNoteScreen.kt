@@ -60,7 +60,7 @@ fun PublicNoteScreen(
                 onRetry = null,
                 text = stringResource(R.string.public_note_not_found),
             )
-            state.error != null -> SharingErrorState(state.error!!, onRetry = viewModel::load)
+            state.error != null -> SharingErrorState(state.error!!, onRetry = viewModel::load, errorId = state.errorId)
             else -> Column(
                 modifier = Modifier
                     .weight(1f)
