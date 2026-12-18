@@ -13,11 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.sito8943.kit.ui.states.EmptyState as KitEmptyState
 import dev.sito8943.sitonotas.ui.elements.FaIcon
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.sitonotas.ui.theme.NotesKitTheme
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 /**
@@ -72,28 +73,26 @@ fun Page(
 }
 
 /**
- * Estado vacio, como `trash-empty` / `tags-empty` de la web: icono grande y
- * texto apagado, centrados.
+ * Estado vacio del kit con los iconos de la app: titulo, cuerpo opcional y,
+ * si hay, el boton que arregla el vacio (primer uso) o limpia la busqueda.
  */
 @Composable
 fun EmptyState(
-    text: String,
+    title: String,
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
+    body: String? = null,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = spacing(6), vertical = spacing(16)),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(spacing(3)),
-    ) {
-        if (icon != null) FaIcon(icon, contentDescription = null, size = 48.dp)
-        NotesText(
-            text = text,
-            style = NotesTheme.typography.body,
-            color = NotesTheme.colors.textMuted,
-            align = TextAlign.Center,
+    NotesKitTheme {
+        KitEmptyState(
+            title = title,
+            modifier = modifier.padding(vertical = spacing(8)),
+            icon = icon?.let { { FaIcon(it, contentDescription = null, size = 48.dp) } },
+            body = body,
+            actionLabel = actionLabel,
+            onAction = onAction,
         )
     }
 }

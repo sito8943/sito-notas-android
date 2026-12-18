@@ -50,7 +50,7 @@ fun TrashScreen(viewModel: TrashViewModel) {
         when {
             state.loading -> Unit
             state.notes.isEmpty() -> EmptyState(
-                text = stringResource(R.string.trash_empty),
+                title = stringResource(R.string.trash_empty),
                 icon = R.drawable.fa_trash_can_regular,
             )
             else -> LazyColumn(

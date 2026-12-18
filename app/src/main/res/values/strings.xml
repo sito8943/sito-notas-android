@@ -30,8 +30,10 @@
     <string name="notes_filter_all">Todas</string>
     <string name="notes_manage_categories">Editar categorías</string>
     <string name="notes_new">Nueva nota</string>
-    <string name="notes_empty">Aún no hay notas. Pulsa + para escribir la primera.</string>
-    <string name="notes_empty_filtered">Ninguna nota coincide con la búsqueda.</string>
+    <string name="notes_empty">Aún no hay notas</string>
+    <string name="notes_empty_body">Escribe la primera y se guarda en este teléfono.</string>
+    <string name="notes_empty_filtered">Ninguna nota coincide</string>
+    <string name="notes_empty_filtered_query">Búsqueda: «%1$s»</string>
     <string name="note_untitled">Sin título</string>
     <string name="note_favorite">Marcar como favorita</string>
     <string name="note_unfavorite">Quitar de favoritas</string>
@@ -88,7 +90,8 @@
 
     <!-- Categorías -->
     <string name="categories_title">Categorías</string>
-    <string name="categories_empty">Aún no hay categorías.</string>
+    <string name="categories_empty">Aún no hay categorías</string>
+    <string name="categories_empty_body">Crea una para agrupar tus notas.</string>
     <string name="categories_hint">Renombra, cambia el color o borra tus categorías. Al borrar una se quita de sus notas; las notas no se borran.</string>
     <string name="categories_new">Nueva categoría</string>
     <string name="categories_edit">Editar categoría</string>

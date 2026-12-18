@@ -109,11 +109,20 @@ fun NotesScreen(
 
             when {
                 state.loading -> Unit
+                state.notes.isEmpty() && state.totalNotes == 0 -> EmptyState(
+                    title = stringResource(R.string.notes_empty),
+                    body = stringResource(R.string.notes_empty_body),
+                    icon = R.drawable.fa_note_sticky_regular,
+                    actionLabel = stringResource(R.string.notes_new),
+                    onAction = onNewNote,
+                )
                 state.notes.isEmpty() -> EmptyState(
-                    text = stringResource(
-                        if (state.totalNotes == 0) R.string.notes_empty else R.string.notes_empty_filtered,
-                    ),
-                    icon = if (state.totalNotes == 0) R.drawable.fa_note_sticky_regular else R.drawable.fa_magnifying_glass,
+                    title = stringResource(R.string.notes_empty_filtered),
+                    body = filters.query.trim().takeIf { it.isNotEmpty() }
+                        ?.let { stringResource(R.string.notes_empty_filtered_query, it) },
+                    icon = R.drawable.fa_magnifying_glass,
+                    actionLabel = if (filters.query.isNotBlank()) stringResource(R.string.notes_search_clear) else null,
+                    onAction = { viewModel.onQueryChange("") },
                 )
                 else -> NotesGrid(
                     notes = state.notes,

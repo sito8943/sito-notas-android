@@ -57,8 +57,11 @@ fun CategoriesScreen(viewModel: CategoriesViewModel) {
             when {
                 state.loading -> Unit
                 state.categories.isEmpty() -> EmptyState(
-                    text = stringResource(R.string.categories_empty),
+                    title = stringResource(R.string.categories_empty),
+                    body = stringResource(R.string.categories_empty_body),
                     icon = R.drawable.fa_tags,
+                    actionLabel = stringResource(R.string.categories_new),
+                    onAction = viewModel::startCreate,
                 )
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
