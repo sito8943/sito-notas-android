@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 — 2026-12-18
+
+### Fixes
+
+- The error icon next to field errors and on the sync marker is the Font
+  Awesome one, like the rest of the icons (`eed5999`).
+- Being offline no longer shows the sync marker on the Notes bar: it appears
+  only when the server fails or some changes could not be sent (`eed5999`).
+
 ## 0.4.0 — 2026-12-18
 
 ### Changes
