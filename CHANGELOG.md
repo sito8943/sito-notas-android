@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0 — 2026-12-18
+
+### Changes
+
+- No pills: buttons, search, sign-in buttons and the bottom-bar highlight use
+  8 dp corners; badges and upload progress 4 dp; full theme shapes
+  (`e82f99c`, `91e3cdd`). Icons come from SitoKit (`b62182a`).
+- Empty screens say what to do and offer one button: new note, clear search,
+  new category (`ddec5b2`).
+- Lists and notes show a placeholder only if loading takes over half a second
+  (`1e702a6`).
+- Errors with Retry, and an error ID to copy after a retry also failed
+  (`dcc30cc`).
+- Backup shows "Exportando 12 de 80 notas" while it runs (`ca97f97`).
+- Field errors have an icon and are read by TalkBack (`ad967d7`).
+- Sync shows "12 of 40" while sending. A note the server rejects no longer stops
+  the whole sync: it stays pending, the rest goes on, and a marker on the Notes
+  bar opens Settings to retry (`29af47e`, `95c8464`).
+
 ## 0.3.1 — 2026-12-06
 
 ### Fixes
