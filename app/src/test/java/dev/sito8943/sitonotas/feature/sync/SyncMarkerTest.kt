@@ -7,10 +7,10 @@ import org.junit.Test
 
 class SyncMarkerTest {
     @Test
-    fun `partial and failed syncs show a marker, healthy states do not`() {
+    fun `partial and server failures show a marker, offline and healthy states do not`() {
         assertEquals(SyncMarker.Partial(3), SyncMarker.of(SyncStatus.PartialFailure(3, 40, "K7M2QX")))
         assertEquals(SyncMarker.Failed, SyncMarker.of(SyncStatus.Failed("boom", offline = false)))
-        assertEquals(SyncMarker.Failed, SyncMarker.of(SyncStatus.Failed("", offline = true)))
+        assertNull(SyncMarker.of(SyncStatus.Failed("", offline = true)))
         assertNull(SyncMarker.of(SyncStatus.Idle))
         assertNull(SyncMarker.of(SyncStatus.Syncing()))
     }
