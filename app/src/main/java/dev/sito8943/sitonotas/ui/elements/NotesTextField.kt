@@ -1,6 +1,8 @@
 package dev.sito8943.sitonotas.ui.elements
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.OutlinedTextField
@@ -10,12 +12,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.sito8943.sitonotas.R
 import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.error as semanticsError
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -63,6 +69,8 @@ fun NotesTextField(
             onValueChange = onValueChange,
             modifier = Modifier
                 .fillMaxWidth()
+                // El error tambien va a TalkBack: no solo borde y texto rojos.
+                .semantics { if (error != null) semanticsError(error) }
                 // Deja que el gestor de contraseñas de Android ofrezca guardar
                 // y autocompletar. Nunca se implementa un almacen propio.
                 .then(
@@ -110,12 +118,22 @@ fun NotesTextField(
         )
 
         if (error != null) {
-            NotesText(
-                text = error,
-                modifier = Modifier.padding(top = spacing(1), start = spacing(1)),
-                style = NotesTheme.typography.caption,
-                color = colors.negative,
-            )
+            // Icono + texto (nunca solo color); region viva para que TalkBack
+            // lo anuncie al aparecer.
+            Row(
+                modifier = Modifier
+                    .padding(top = spacing(1), start = spacing(1))
+                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing(1)),
+            ) {
+                FaIcon(R.drawable.fa_circle_exclamation, contentDescription = null, tint = colors.negative, size = 14.dp)
+                NotesText(
+                    text = error,
+                    style = NotesTheme.typography.caption,
+                    color = colors.negative,
+                )
+            }
         }
     }
 }
