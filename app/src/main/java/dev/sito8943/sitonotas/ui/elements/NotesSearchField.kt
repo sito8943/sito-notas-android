@@ -46,7 +46,7 @@ fun NotesSearchField(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clip(Radius.fullShape)
+            .clip(Radius.mdShape)
             .background(colors.surface)
             .padding(start = spacing(4), end = spacing(1)),
         verticalAlignment = Alignment.CenterVertically,

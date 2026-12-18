@@ -38,6 +38,7 @@ data class ShareNoteUiState(
     val shares: List<NoteShareDto> = emptyList(),
     val sharesLoading: Boolean = false,
     val sharesError: SharingError? = null,
+    val sharesErrorId: String? = null,
     val email: String = "",
     val permission: SharePermission = SharePermission.READ,
     val adding: Boolean = false,
@@ -69,6 +70,8 @@ class ShareNoteViewModel(
     private val _state = MutableStateFlow(ShareNoteUiState())
     val state: StateFlow<ShareNoteUiState> = _state.asStateFlow()
 
+    private val streak = FailureStreak()
+
     init {
         viewModelScope.launch { start() }
     }
@@ -94,15 +97,23 @@ class ShareNoteViewModel(
     }
 
     private suspend fun load(remoteId: Long) {
-        _state.update { it.copy(sharesLoading = true, linkLoading = true, sharesError = null) }
+        _state.update { it.copy(sharesLoading = true, linkLoading = true, sharesError = null, sharesErrorId = null) }
         val shares = runCatchingNonCancel { api.listShares(remoteId) }
         val link = runCatchingNonCancel { api.getLink(remoteId) }
+        val failure = (shares.exceptionOrNull() ?: link.exceptionOrNull())
+        val errorId = if (failure == null) {
+            streak.succeeded()
+            null
+        } else {
+            streak.failed()
+        }
         _state.update {
             it.copy(
                 sharesLoading = false,
                 linkLoading = false,
                 shares = shares.getOrDefault(it.shares),
-                sharesError = (shares.exceptionOrNull() ?: link.exceptionOrNull())?.let(SharingError::of),
+                sharesError = failure?.let(SharingError::of),
+                sharesErrorId = errorId,
                 linkToken = link.getOrDefault(it.linkToken),
             )
         }

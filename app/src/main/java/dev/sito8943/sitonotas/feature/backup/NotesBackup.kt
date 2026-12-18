@@ -88,9 +88,10 @@ class NotesBackup(
 ) {
 
     /** Notas activas y todas las categorias, como JSON. */
-    suspend fun export(): Pair<String, ExportSummary> {
+    suspend fun export(onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Pair<String, ExportSummary> {
         val notes = database.notes().observeActive().first()
         val categories = database.categories().getActive()
+        onProgress(0, notes.size)
         val file = ExportFile(
             categories = categories.map {
                 ExportCategory(
@@ -101,7 +102,8 @@ class NotesBackup(
                     updatedAt = format(it.updatedAt),
                 )
             },
-            notes = notes.map { row ->
+            notes = notes.mapIndexed { index, row ->
+                onProgress(index + 1, notes.size)
                 ExportNote(
                     id = row.note.remoteId,
                     title = row.note.title,
@@ -121,8 +123,10 @@ class NotesBackup(
     }
 
     /** Acepta la exportacion (`{categories, notes}`) o un array de `NoteDTO`. */
-    suspend fun import(text: String): ImportSummary {
+    suspend fun import(text: String, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): ImportSummary {
         val file = parse(text)
+        val totalNotes = file.notes.orEmpty().size
+        onProgress(0, totalNotes)
         return database.withTransaction {
             val byKey = database.categories().getActive().associateByTo(HashMap()) { CategoryNames.key(it.name) }
             var categoriesCreated = 0
@@ -152,12 +156,13 @@ class NotesBackup(
                 .mapTo(HashSet()) { it.title to it.createdAt.truncatedToSeconds() }
             var created = 0
             var skipped = 0
-            file.notes.orEmpty().forEach { note ->
+            file.notes.orEmpty().forEachIndexed { index, note ->
+                onProgress(index, totalNotes)
                 val title = note.title.orEmpty()
                 val createdAt = parse(note.createdAt)
                 if (createdAt != null && (title to createdAt.truncatedToSeconds()) in existing) {
                     skipped++
-                    return@forEach
+                    return@forEachIndexed
                 }
                 val categoryIds = note.categories.mapNotNull { resolve(it.name, null, it.color) }.distinct()
                 val timestamp = now()
@@ -175,6 +180,7 @@ class NotesBackup(
                 createdAt?.let { existing += title to it.truncatedToSeconds() }
                 created++
             }
+            onProgress(totalNotes, totalNotes)
             ImportSummary(created, skipped, categoriesCreated)
         }
     }

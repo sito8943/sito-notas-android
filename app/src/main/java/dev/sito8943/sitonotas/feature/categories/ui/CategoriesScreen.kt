@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.feature.categories.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.RowsSkeleton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,6 +50,7 @@ import dev.sito8943.sitonotas.ui.theme.NotesTheme
 fun CategoriesScreen(viewModel: CategoriesViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = NotesTheme.colors
+    val showSkeleton = rememberDelayedVisibility(state.loading)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Page(
@@ -55,10 +58,14 @@ fun CategoriesScreen(viewModel: CategoriesViewModel) {
             description = stringResource(R.string.categories_hint),
         ) {
             when {
+                showSkeleton -> RowsSkeleton()
                 state.loading -> Unit
                 state.categories.isEmpty() -> EmptyState(
-                    text = stringResource(R.string.categories_empty),
+                    title = stringResource(R.string.categories_empty),
+                    body = stringResource(R.string.categories_empty_body),
                     icon = R.drawable.fa_tags,
+                    actionLabel = stringResource(R.string.categories_new),
+                    onAction = viewModel::startCreate,
                 )
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),

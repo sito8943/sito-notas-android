@@ -19,6 +19,7 @@ data class SharedNotesUiState(
     /** Last edited first, as the server sends them. */
     val notes: List<SharedNoteDto> = emptyList(),
     val error: SharingError? = null,
+    val errorId: String? = null,
     /** Guest mode: nobody can share with a user the server does not know. */
     val needsAccount: Boolean = false,
 )
@@ -39,6 +40,7 @@ class SharedNotesViewModel(
     val state: StateFlow<SharedNotesUiState> = _state.asStateFlow()
 
     private var loadJob: Job? = null
+    private val streak = FailureStreak()
 
     init {
         // Follow the session, not a one-shot read: at cold start it is still
@@ -63,11 +65,16 @@ class SharedNotesViewModel(
             is SessionState.Authenticated -> Unit
         }
         if (loadJob?.isActive == true) return
-        _state.update { it.copy(loading = true, error = null, needsAccount = false) }
+        _state.update { it.copy(loading = true, error = null, errorId = null, needsAccount = false) }
         loadJob = viewModelScope.launch {
             runCatchingNonCancel { api.listSharedWithMe() }
-                .onSuccess { notes -> _state.update { it.copy(loading = false, notes = notes) } }
-                .onFailure { error -> _state.update { it.copy(loading = false, error = SharingError.of(error)) } }
+                .onSuccess { notes ->
+                    streak.succeeded()
+                    _state.update { it.copy(loading = false, notes = notes) }
+                }
+                .onFailure { error ->
+                    _state.update { it.copy(loading = false, error = SharingError.of(error), errorId = streak.failed()) }
+                }
             unseen.markSeen()
         }
     }

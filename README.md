@@ -39,7 +39,7 @@ See `PROJECT_CONTEXT.md` for structure and the sync design.
 ## Look and feel
 
 The UI follows the Sito Notes web app (`apps/notes`): same palette (light and
-dark), Roboto 500 text with Poppins Bold headings, soft-cornered chips, pill
+dark), Roboto 500 text with Poppins Bold headings, soft-cornered chips,
 buttons and search, `rounded-xl` cards. Android conventions are kept: bottom
 navigation bar with labels, FAB for new items, system back, edge-to-edge,
 48dp touch targets.

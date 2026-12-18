@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.feature.sharing.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.NoteBodySkeleton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,6 +35,7 @@ fun PublicNoteScreen(
     onRedirect: (PublicNoteRedirect) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val showSkeleton = rememberDelayedVisibility(state.loading)
     val colors = NotesTheme.colors
 
     LaunchedEffect(state.redirect) {
@@ -50,13 +53,14 @@ fun PublicNoteScreen(
     ) {
         SharingHeader(title = stringResource(R.string.app_name), onBack = onBack)
         when {
+            showSkeleton -> NoteBodySkeleton(Modifier.weight(1f))
             state.loading -> Box(Modifier.weight(1f))
             state.notFound -> SharingErrorState(
                 error = state.error!!,
                 onRetry = null,
                 text = stringResource(R.string.public_note_not_found),
             )
-            state.error != null -> SharingErrorState(state.error!!, onRetry = viewModel::load)
+            state.error != null -> SharingErrorState(state.error!!, onRetry = viewModel::load, errorId = state.errorId)
             else -> Column(
                 modifier = Modifier
                     .weight(1f)

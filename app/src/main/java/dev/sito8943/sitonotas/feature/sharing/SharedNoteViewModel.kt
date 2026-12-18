@@ -22,6 +22,7 @@ enum class SharedSaveStatus { IDLE, SAVING, SAVED, FAILED }
 data class SharedNoteUiState(
     val loading: Boolean = true,
     val loadError: SharingError? = null,
+    val loadErrorId: String? = null,
     val title: String = "",
     val content: String = "",
     val updatedAt: Long? = null,
@@ -59,15 +60,18 @@ class SharedNoteViewModel(
     private var savedTitle = ""
     private var savedContent = ""
 
+    private val loadStreak = FailureStreak()
+
     init {
         load()
     }
 
     fun load() {
-        _state.update { it.copy(loading = true, loadError = null) }
+        _state.update { it.copy(loading = true, loadError = null, loadErrorId = null) }
         viewModelScope.launch {
             runCatchingNonCancel { api.getNote(remoteId) }
                 .onSuccess { note ->
+                    loadStreak.succeeded()
                     if (note.owner == null) {
                         val localId = notes.localIdOf(remoteId)
                         if (localId != null) {
@@ -88,7 +92,7 @@ class SharedNoteViewModel(
                         )
                     }
                 }
-                .onFailure { error -> _state.update { it.copy(loading = false, loadError = SharingError.of(error)) } }
+                .onFailure { error -> _state.update { it.copy(loading = false, loadError = SharingError.of(error), loadErrorId = loadStreak.failed()) } }
         }
     }
 

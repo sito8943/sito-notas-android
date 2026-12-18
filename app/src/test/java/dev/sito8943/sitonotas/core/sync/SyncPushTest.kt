@@ -5,6 +5,9 @@ import dev.sito8943.kit.sync.VersionClock
 import dev.sito8943.kit.network.ApiException
 import dev.sito8943.sitonotas.feature.categories.CategoryRepository
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
+import dev.sito8943.kit.sync.PartialSyncException
+import dev.sito8943.kit.sync.SyncPhase
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -224,5 +227,51 @@ class SyncPushTest {
     fun `an old server that answers a count is rejected`() {
         val message = OutdatedServerException("/notes/batch", "2").message.orEmpty()
         assertTrue(message.contains("/notes/batch"))
+    }
+
+    @Test
+    fun `a row the server rejects alone does not stop the others and is counted`() = runBlocking {
+        val kept = notes.create("Sigue", "")
+        val rejected = notes.create("Rechazada", "")
+        val gone = notes.create("Purgada", "")
+        push.push()
+        api.notes.remove(database.notes().getById(gone)!!.remoteId)
+        api.rejectedNoteIds += database.notes().getById(rejected)!!.remoteId!!
+        listOf(kept, rejected, gone).forEach { notes.updateText(it, "editada $it", "") }
+
+        val result = push.push()
+
+        assertEquals(1, result.failed)
+        assertEquals(3, result.notesUpdated)
+        assertFalse(database.notes().getById(kept)!!.dirty)
+        // La rechazada sigue pendiente: se reintenta en la proxima pasada.
+        assertTrue(database.notes().getById(rejected)!!.dirty)
+        assertNull(database.notes().getById(gone)!!.remoteId)
+    }
+
+    @Test
+    fun `the engine reports sending progress, finishes the pull and throws a partial failure`() = runBlocking {
+        val state = InMemorySyncStateStore()
+        val engine = SyncEngine(push, SyncPull(database, api, state), state)
+        val ok = notes.create("Ok", "")
+        val rejected = notes.create("Rechazada", "")
+        val gone = notes.create("Purgada", "")
+        push.push()
+        api.notes.remove(database.notes().getById(gone)!!.remoteId)
+        api.rejectedNoteIds += database.notes().getById(rejected)!!.remoteId!!
+        listOf(ok, rejected, gone).forEach { notes.updateText(it, "editada $it", "") }
+        val events = mutableListOf<Triple<SyncPhase, Int, Int>>()
+
+        val error = assertThrows(PartialSyncException::class.java) {
+            runBlocking { engine.sync(1L) { phase, done, total -> events += Triple(phase, done, total) } }
+        }
+
+        assertEquals(1, error.failed)
+        assertEquals(3, error.total)
+        assertEquals(Triple(SyncPhase.SENDING, 0, 3), events.first())
+        assertEquals(Triple(SyncPhase.SENDING, 3, 3), events.last { it.first == SyncPhase.SENDING })
+        assertEquals(SyncPhase.RECEIVING, events.last().first)
+        // El pull corrio: la marca de ultima sincronizacion esta puesta.
+        assertNotNull(state.lastSyncAt.first())
     }
 }

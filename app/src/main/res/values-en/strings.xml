@@ -22,8 +22,16 @@
     <string name="notes_manage_categories">Edit categories</string>
     <string name="notes_filter_favorites">Favorites</string>
     <string name="notes_new">New note</string>
-    <string name="notes_empty">No notes yet. Tap + to write the first one.</string>
-    <string name="notes_empty_filtered">No notes match the search.</string>
+    <string name="notes_empty">No notes yet</string>
+    <plurals name="sync_marker_partial">
+        <item quantity="one">%d change failed to sync</item>
+        <item quantity="other">%d changes failed to sync</item>
+    </plurals>
+    <string name="sync_marker_failed">Could not sync</string>
+    <string name="sync_marker_open">Open sync settings</string>
+    <string name="notes_empty_body">Write the first one; it is saved on this phone.</string>
+    <string name="notes_empty_filtered">No notes match</string>
+    <string name="notes_empty_filtered_query">Search: “%1$s”</string>
     <string name="note_untitled">Untitled</string>
     <string name="note_favorite">Mark as favorite</string>
     <string name="note_unfavorite">Remove from favorites</string>
@@ -78,7 +86,8 @@
     <string name="editor_image_error_server">The server did not accept the image. Try again.</string>
 
     <string name="categories_title">Categories</string>
-    <string name="categories_empty">No categories yet.</string>
+    <string name="categories_empty">No categories yet</string>
+    <string name="categories_empty_body">Create one to group your notes.</string>
     <string name="categories_hint">Rename, recolor or delete your categories. Deleting one removes it from its notes; the notes are kept.</string>
     <string name="categories_new">New category</string>
     <string name="categories_edit">Edit category</string>

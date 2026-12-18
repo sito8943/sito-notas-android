@@ -11,6 +11,16 @@
     <string name="settings_backup_helper">A copy of your active notes and categories in a JSON file using the Sito Notes server export format.</string>
     <string name="settings_export">Export</string>
     <string name="settings_import">Import</string>
+    <string name="settings_export_working">Exporting…</string>
+    <string name="settings_import_working">Importing…</string>
+    <plurals name="settings_export_progress">
+        <item quantity="one">Exporting %1$d of %2$d note</item>
+        <item quantity="other">Exporting %1$d of %2$d notes</item>
+    </plurals>
+    <plurals name="settings_import_progress">
+        <item quantity="one">Importing %1$d of %2$d note</item>
+        <item quantity="other">Importing %1$d of %2$d notes</item>
+    </plurals>
     <string name="settings_export_done">Exported %1$d notes and %2$d categories.</string>
     <string name="settings_import_done">Imported %1$d notes and %2$d new categories (%3$d notes already existed).</string>
     <string name="settings_backup_failed">Could not read or write the file: %1$s</string>

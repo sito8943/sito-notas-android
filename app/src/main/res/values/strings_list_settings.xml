@@ -14,6 +14,18 @@
     <string name="settings_backup_helper">Copia de tus notas activas y categorías en un archivo JSON con el formato de exportación del servidor de Sito Notas.</string>
     <string name="settings_export">Exportar</string>
     <string name="settings_import">Importar</string>
+    <string name="settings_export_working">Exportando…</string>
+    <string name="settings_import_working">Importando…</string>
+    <plurals name="settings_export_progress">
+        <item quantity="one">Exportando %1$d de %2$d nota</item>
+        <item quantity="many">Exportando %1$d de %2$d notas</item>
+        <item quantity="other">Exportando %1$d de %2$d notas</item>
+    </plurals>
+    <plurals name="settings_import_progress">
+        <item quantity="one">Importando %1$d de %2$d nota</item>
+        <item quantity="many">Importando %1$d de %2$d notas</item>
+        <item quantity="other">Importando %1$d de %2$d notas</item>
+    </plurals>
     <string name="settings_export_done">Exportadas %1$d notas y %2$d categorías.</string>
     <string name="settings_import_done">Importadas %1$d notas y %2$d categorías nuevas (%3$d notas ya existían).</string>
     <string name="settings_backup_failed">No se pudo leer o escribir el archivo: %1$s</string>

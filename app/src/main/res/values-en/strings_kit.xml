@@ -73,4 +73,24 @@
     <string name="kit_settings_password_wrong_current">Current password is incorrect</string>
     <string name="kit_settings_password_updated">Password updated. Sign in again.</string>
     <string name="kit_settings_password_failed">Could not change the password: %1$s</string>
+
+    <!-- UI states, sync progress -->
+    <string name="kit_loading">Loading</string>
+    <string name="kit_retry">Retry</string>
+    <string name="kit_copy">Copy</string>
+    <string name="kit_copied">Copied</string>
+    <string name="kit_error_id">Error ID: %1$s</string>
+    <string name="kit_sync_sending">Sending %1$d of %2$d</string>
+    <string name="kit_sync_receiving">Receiving changes…</string>
+    <plurals name="kit_sync_partial">
+        <item quantity="one">%d change failed to sync</item>
+        <item quantity="other">%d changes failed to sync</item>
+    </plurals>
+    <string name="kit_sync_failed_plain">Could not sync. Your changes are safe on this phone.</string>
+    <string name="kit_sync_banner_offline">No connection. Your changes will upload when you are back online.</string>
+    <string name="kit_sync_banner_server">The server could not take your changes. Try again in a moment.</string>
+    <plurals name="kit_sync_banner_partial">
+        <item quantity="one">%1$d of %2$d change could not be sent. It stays on this phone.</item>
+        <item quantity="other">%1$d of %2$d changes could not be sent. They stay on this phone.</item>
+    </plurals>
 </resources>

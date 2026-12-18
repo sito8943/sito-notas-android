@@ -14,7 +14,11 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sito8943.kit.ui.settings.AccountSection
@@ -96,6 +100,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -> Unit) {
                             lastSyncAt = state.lastSyncAt,
                             pending = state.pending,
                             onSyncNow = viewModel::syncNow,
+                            onRetry = viewModel::syncNow,
                             syncIcon = { RowIcon(R.drawable.fa_rotate) },
                         )
                     }
@@ -111,7 +116,8 @@ fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -> Unit) {
                                 NotesButton(
                                     text = stringResource(R.string.settings_export),
                                     onClick = { exportLauncher.launch(backupFileName()) },
-                                    loading = backupStatus is BackupStatus.Working,
+                                    loading = (backupStatus as? BackupStatus.Working)?.importing == false,
+                                    enabled = backupStatus !is BackupStatus.Working,
                                 )
                                 NotesButton(
                                     text = stringResource(R.string.settings_import),
@@ -128,6 +134,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -> Unit) {
                                     text,
                                     style = NotesTheme.typography.caption,
                                     color = if (failed) colors.negative else colors.positive,
+                                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                                 )
                             }
                         }
@@ -225,10 +232,19 @@ private fun RowIcon(@DrawableRes icon: Int) {
     FaIcon(icon, contentDescription = null, tint = LocalContentColor.current, size = 18.dp)
 }
 
+/** "Exportando 12 de 80 notas" (plural por el total); sin total, solo la accion. */
+@Composable
+private fun backupWorkingText(status: BackupStatus.Working): String = when {
+    status.total == 0 -> stringResource(if (status.importing) R.string.settings_import_working else R.string.settings_export_working)
+    status.importing -> pluralStringResource(R.plurals.settings_import_progress, status.total, status.done, status.total)
+    else -> pluralStringResource(R.plurals.settings_export_progress, status.total, status.done, status.total)
+}
+
 /** Texto del resultado y si es un fallo. */
 @Composable
 private fun backupStatusText(status: BackupStatus?): Pair<String, Boolean>? = when (status) {
-    null, BackupStatus.Working -> null
+    null -> null
+    is BackupStatus.Working -> backupWorkingText(status) to false
     is BackupStatus.Exported ->
         stringResource(R.string.settings_export_done, status.summary.notes, status.summary.categories) to false
     is BackupStatus.Imported -> stringResource(

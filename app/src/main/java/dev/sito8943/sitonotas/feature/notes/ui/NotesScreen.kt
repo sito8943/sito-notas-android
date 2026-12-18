@@ -1,11 +1,15 @@
 package dev.sito8943.sitonotas.feature.notes.ui
 
+import dev.sito8943.kit.ui.states.rememberDelayedVisibility
+import dev.sito8943.sitonotas.ui.patterns.NoteCardsSkeleton
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -13,17 +17,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sito8943.sitonotas.R
 import dev.sito8943.sitonotas.feature.notes.NoteFilters
 import dev.sito8943.sitonotas.feature.notes.NotesViewModel
+import dev.sito8943.sitonotas.feature.sync.SyncMarker
 import dev.sito8943.sitonotas.ui.elements.DashedChip
+import dev.sito8943.sitonotas.ui.elements.FaIcon
 import dev.sito8943.sitonotas.ui.elements.FilterTab
 import dev.sito8943.sitonotas.ui.elements.IconButtonSize
 import dev.sito8943.sitonotas.ui.elements.NotesIconButton
 import dev.sito8943.sitonotas.ui.elements.NotesSearchField
+import dev.sito8943.sitonotas.ui.elements.NotesText
+import dev.sito8943.sitonotas.ui.foundations.Radius
 import dev.sito8943.sitonotas.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.patterns.NotesFab
 import dev.sito8943.sitonotas.ui.templates.EmptyState
@@ -41,14 +53,18 @@ fun NotesScreen(
     onOpenNote: (Long) -> Unit,
     onNewNote: () -> Unit,
     onManageCategories: () -> Unit,
+    onOpenSyncSettings: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val syncMarker by viewModel.syncMarker.collectAsStateWithLifecycle()
     val filters = state.filters
     val colors = NotesTheme.colors
+    val showSkeleton = rememberDelayedVisibility(state.loading)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Page(
             title = stringResource(R.string.notes_title),
+            actions = { syncMarker?.let { SyncMarkerButton(it, onOpenSyncSettings) } },
         ) {
             NotesSearchField(
                 value = filters.query,
@@ -108,12 +124,22 @@ fun NotesScreen(
             }
 
             when {
+                showSkeleton -> NoteCardsSkeleton()
                 state.loading -> Unit
+                state.notes.isEmpty() && state.totalNotes == 0 -> EmptyState(
+                    title = stringResource(R.string.notes_empty),
+                    body = stringResource(R.string.notes_empty_body),
+                    icon = R.drawable.fa_note_sticky_regular,
+                    actionLabel = stringResource(R.string.notes_new),
+                    onAction = onNewNote,
+                )
                 state.notes.isEmpty() -> EmptyState(
-                    text = stringResource(
-                        if (state.totalNotes == 0) R.string.notes_empty else R.string.notes_empty_filtered,
-                    ),
-                    icon = if (state.totalNotes == 0) R.drawable.fa_note_sticky_regular else R.drawable.fa_magnifying_glass,
+                    title = stringResource(R.string.notes_empty_filtered),
+                    body = filters.query.trim().takeIf { it.isNotEmpty() }
+                        ?.let { stringResource(R.string.notes_empty_filtered_query, it) },
+                    icon = R.drawable.fa_magnifying_glass,
+                    actionLabel = if (filters.query.isNotBlank()) stringResource(R.string.notes_search_clear) else null,
+                    onAction = { viewModel.onQueryChange("") },
                 )
                 else -> NotesGrid(
                     notes = state.notes,
@@ -158,4 +184,32 @@ fun NotesScreen(
 private fun NotesViewModel.selectTab(current: NoteFilters, favorites: Boolean, categoryId: Long?) {
     if (current.favoritesOnly != favorites) onFavoritesOnlyToggle()
     if (current.categoryId != categoryId) onCategorySelected(categoryId ?: current.categoryId)
+}
+
+/**
+ * Marcador persistente de la barra de Notas mientras la sincronizacion falla:
+ * icono + cuantos cambios (si se sabe), nunca solo color. Abre Ajustes.
+ */
+@Composable
+private fun SyncMarkerButton(marker: SyncMarker, onClick: () -> Unit) {
+    val colors = NotesTheme.colors
+    val description = when (marker) {
+        is SyncMarker.Partial -> pluralStringResource(R.plurals.sync_marker_partial, marker.failed, marker.failed)
+        SyncMarker.Failed -> stringResource(R.string.sync_marker_failed)
+    }
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(Radius.mdShape)
+            .clickable(onClickLabel = stringResource(R.string.sync_marker_open), onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = description }
+            .padding(horizontal = spacing(2)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing(1)),
+    ) {
+        FaIcon(R.drawable.fa_circle_exclamation, contentDescription = null, tint = colors.negative, size = 18.dp)
+        if (marker is SyncMarker.Partial) {
+            NotesText(marker.failed.toString(), style = NotesTheme.typography.small, color = colors.negative)
+        }
+    }
 }

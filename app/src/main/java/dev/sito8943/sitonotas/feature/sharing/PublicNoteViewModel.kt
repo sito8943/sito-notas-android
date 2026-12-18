@@ -26,6 +26,7 @@ data class PublicNoteUiState(
     /** 404: unknown, revoked link or trashed note. */
     val notFound: Boolean = false,
     val error: SharingError? = null,
+    val errorId: String? = null,
     val title: String = "",
     val content: String = "",
     val ownerName: String = "",
@@ -47,15 +48,18 @@ class PublicNoteViewModel(
     private val _state = MutableStateFlow(PublicNoteUiState())
     val state: StateFlow<PublicNoteUiState> = _state.asStateFlow()
 
+    private val streak = FailureStreak()
+
     init {
         load()
     }
 
     fun load() {
-        _state.update { it.copy(loading = true, error = null, notFound = false) }
+        _state.update { it.copy(loading = true, error = null, errorId = null, notFound = false) }
         viewModelScope.launch {
             runCatchingNonCancel { api.getPublic(token) }
                 .onSuccess { note ->
+                    streak.succeeded()
                     val redirect = note.noteId?.let { remoteId ->
                         notes.localIdOf(remoteId)?.let { PublicNoteRedirect.Local(it) }
                             ?: PublicNoteRedirect.Shared(remoteId)
@@ -77,6 +81,7 @@ class PublicNoteViewModel(
                             loading = false,
                             notFound = error is ApiException && error.status == 404,
                             error = SharingError.of(error),
+                            errorId = streak.failed(),
                         )
                     }
                 }

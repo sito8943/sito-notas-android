@@ -45,7 +45,8 @@ interface BackupFiles {
 }
 
 sealed interface BackupStatus {
-    data object Working : BackupStatus
+    /** [total] is 0 until the file is read; [done] of [total] notes afterwards. */
+    data class Working(val importing: Boolean, val done: Int = 0, val total: Int = 0) : BackupStatus
     data class Exported(val summary: ExportSummary) : BackupStatus
     data class Imported(val summary: ImportSummary) : BackupStatus
     data object Invalid : BackupStatus
@@ -114,16 +115,22 @@ class SettingsViewModel(
         viewModelScope.launch { preferences.setAnalyticsConsent(allowed) }
     }
 
-    fun export(uri: Uri) = runBackup {
-        val (text, summary) = backup.export()
+    fun export(uri: Uri) = runBackup(importing = false) {
+        val (text, summary) = backup.export { done, total -> progress(importing = false, done, total) }
         files.write(uri, text)
         BackupStatus.Exported(summary)
     }
 
-    fun import(uri: Uri) = runBackup { BackupStatus.Imported(backup.import(files.read(uri))) }
+    fun import(uri: Uri) = runBackup(importing = true) {
+        BackupStatus.Imported(backup.import(files.read(uri)) { done, total -> progress(importing = true, done, total) })
+    }
 
-    private fun runBackup(block: suspend () -> BackupStatus) {
-        _backupStatus.value = BackupStatus.Working
+    private fun progress(importing: Boolean, done: Int, total: Int) {
+        _backupStatus.value = BackupStatus.Working(importing, done, total)
+    }
+
+    private fun runBackup(importing: Boolean, block: suspend () -> BackupStatus) {
+        _backupStatus.value = BackupStatus.Working(importing)
         viewModelScope.launch {
             _backupStatus.value = try {
                 block()

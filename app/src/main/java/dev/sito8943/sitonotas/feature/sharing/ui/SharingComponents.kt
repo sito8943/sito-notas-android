@@ -31,11 +31,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.sito8943.kit.ui.states.EmptyState
+import dev.sito8943.kit.ui.states.ErrorState
 import dev.sito8943.sitonotas.R
 import dev.sito8943.sitonotas.feature.notes.editor.NotePreviewModel
 import dev.sito8943.sitonotas.feature.notes.editor.PreviewKind
@@ -50,6 +55,7 @@ import dev.sito8943.sitonotas.ui.elements.NotesIconButton
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.foundations.Radius
 import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.sitonotas.ui.theme.NotesKitTheme
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 /** Top bar of the sharing screens: back, title, divider (like the editor header). */
@@ -83,7 +89,12 @@ internal fun SharingHeader(title: String, onBack: () -> Unit, actions: @Composab
     }
 }
 
-/** Explicit failure of an online screen, with a retry. */
+/**
+ * Explicit failure of an online screen: the kit `ErrorState` (message, Retry,
+ * and the copyable error ID once a retry failed too). Without [onRetry] (not
+ * found, no account, not synced) there is nothing to retry, so it is the kit
+ * `EmptyState` with the same icon and text. Announced politely to TalkBack.
+ */
 @Composable
 internal fun SharingErrorState(
     error: SharingError,
@@ -91,24 +102,18 @@ internal fun SharingErrorState(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int = R.drawable.fa_link_slash,
     text: String = stringResource(error.messageRes()),
+    errorId: String? = null,
 ) {
     val colors = NotesTheme.colors
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = spacing(6), vertical = spacing(12)),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(spacing(4)),
-    ) {
+    val announce = modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    val iconSlot: @Composable () -> Unit = {
         FaIcon(icon, contentDescription = null, tint = colors.textSubtle, size = 32.dp)
-        NotesText(text, color = colors.textMuted, style = NotesTheme.typography.body)
+    }
+    NotesKitTheme {
         if (onRetry != null) {
-            NotesButton(
-                text = stringResource(R.string.sharing_retry),
-                onClick = onRetry,
-                variant = ButtonVariant.OUTLINED,
-                icon = R.drawable.fa_rotate,
-            )
+            ErrorState(message = text, onRetry = onRetry, modifier = announce, errorId = errorId, icon = iconSlot)
+        } else {
+            EmptyState(title = text, modifier = announce, icon = iconSlot)
         }
     }
 }

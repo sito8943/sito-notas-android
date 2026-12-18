@@ -162,7 +162,7 @@ private fun ShareBody(
             NotesText(stringResource(R.string.share_people), style = typography.bodyStrong, color = colors.textStrong)
             when {
                 state.sharesLoading && state.shares.isEmpty() -> Box(Modifier.size(1.dp))
-                state.sharesError != null -> SharingErrorState(state.sharesError, onRetry = viewModel::retry)
+                state.sharesError != null -> SharingErrorState(state.sharesError, onRetry = viewModel::retry, errorId = state.sharesErrorId)
                 state.shares.isEmpty() -> NotesText(stringResource(R.string.share_only_you), color = colors.textMuted)
                 else -> state.shares.forEach { share ->
                     val name = share.displayName

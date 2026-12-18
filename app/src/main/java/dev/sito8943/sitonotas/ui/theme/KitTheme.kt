@@ -1,6 +1,7 @@
 package dev.sito8943.sitonotas.ui.theme
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
 import dev.sito8943.sitonotas.ui.foundations.Radius
 
@@ -22,10 +23,12 @@ fun NotesKitTheme(textPrimary: Boolean = false, content: @Composable () -> Unit)
     val scheme = MaterialTheme.colorScheme
     MaterialTheme(
         colorScheme = if (textPrimary) scheme.copy(primary = colors.accent) else scheme,
-        shapes = MaterialTheme.shapes.copy(
-            // Campos (`rounded-lg`) y tarjetas de seccion (`rounded-2xl`).
-            medium = Radius.mdShape,
-            large = Radius.xlShape,
+        shapes = Shapes(
+            extraSmall = Radius.smShape, // 4: iconos pequenos, tooltips
+            small = Radius.mdShape, // 8: botones, chips, campos, segmentados
+            medium = Radius.lgShape, // 12: tarjetas, menus, avisos
+            large = Radius.xlShape, // 16: grupos del kit, tarjeta de login, dialogos del kit
+            extraLarge = Radius.xlShape, // 16: dialogos y hojas
         ),
         typography = MaterialTheme.typography.copy(
             headlineLarge = type.display,
