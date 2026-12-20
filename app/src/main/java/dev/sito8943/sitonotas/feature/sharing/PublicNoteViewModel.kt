@@ -81,7 +81,7 @@ class PublicNoteViewModel(
                             loading = false,
                             notFound = error is ApiException && error.status == 404,
                             error = SharingError.of(error),
-                            errorId = streak.failed(),
+                            errorId = streak.failed(error),
                         )
                     }
                 }

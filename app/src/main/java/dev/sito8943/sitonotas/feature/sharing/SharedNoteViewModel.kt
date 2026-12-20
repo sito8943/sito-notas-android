@@ -92,7 +92,7 @@ class SharedNoteViewModel(
                         )
                     }
                 }
-                .onFailure { error -> _state.update { it.copy(loading = false, loadError = SharingError.of(error), loadErrorId = loadStreak.failed()) } }
+                .onFailure { error -> _state.update { it.copy(loading = false, loadError = SharingError.of(error), loadErrorId = loadStreak.failed(error)) } }
         }
     }
 
