@@ -73,7 +73,7 @@ class SharedNotesViewModel(
                     _state.update { it.copy(loading = false, notes = notes) }
                 }
                 .onFailure { error ->
-                    _state.update { it.copy(loading = false, error = SharingError.of(error), errorId = streak.failed()) }
+                    _state.update { it.copy(loading = false, error = SharingError.of(error), errorId = streak.failed(error)) }
                 }
             unseen.markSeen()
         }

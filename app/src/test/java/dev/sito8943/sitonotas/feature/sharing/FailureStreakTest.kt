@@ -1,5 +1,6 @@
 package dev.sito8943.sitonotas.feature.sharing
 
+import dev.sito8943.kit.network.ApiException
 import dev.sito8943.kit.network.newErrorId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -33,5 +34,13 @@ class FailureStreakTest {
         assertEquals(6, first!!.length)
         assertTrue(first.all { it.isUpperCase() || it.isDigit() })
         assertEquals(6, newErrorId().length)
+    }
+
+    @Test
+    fun `the failed call's request id is the error id`() {
+        val streak = FailureStreak()
+        val rejected = ApiException(status = 500, requestId = "REQ1234567")
+        streak.failed(rejected)
+        assertEquals("REQ1234567", streak.failed(rejected))
     }
 }

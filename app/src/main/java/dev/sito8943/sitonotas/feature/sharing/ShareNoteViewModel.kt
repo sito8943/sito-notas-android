@@ -105,7 +105,7 @@ class ShareNoteViewModel(
             streak.succeeded()
             null
         } else {
-            streak.failed()
+            streak.failed(failure)
         }
         _state.update {
             it.copy(
