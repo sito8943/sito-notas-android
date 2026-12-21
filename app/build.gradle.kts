@@ -100,6 +100,11 @@ android {
         }
     }
 
+    // Existing findings live in the baseline; new ones fail the build.
+    lint {
+        baseline = file("lint-baseline.xml")
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
