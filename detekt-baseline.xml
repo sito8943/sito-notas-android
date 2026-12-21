@@ -1,0 +1,304 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:EditorOps.kt$EditorOps$block.type == BlockType.PARAGRAPH &amp;&amp; reparsed.type != BlockType.PARAGRAPH &amp;&amp; reparsed.type != BlockType.RULE &amp;&amp; reparsed.type != BlockType.RAW &amp;&amp; !reparsed.prefix.endsWith(' ') &amp;&amp; !reparsed.prefix.endsWith('\t')</ID>
+    <ID>ComplexCondition:InlineMarks.kt$InlineMarks$text[j] == c &amp;&amp; text[j - 1] != c &amp;&amp; !text[j - 1].isWhitespace() &amp;&amp; closes(text, j, to, c, size)</ID>
+    <ID>ComplexCondition:RichEditorState.kt$RichEditorState$last == null || last.type == BlockType.CODE || last.type == BlockType.RULE || last.type == BlockType.IMAGE</ID>
+    <ID>ComplexCondition:RichEditorState.kt$RichEditorState$result.focusId == blockId &amp;&amp; updated != null &amp;&amp; updated.text == newText &amp;&amp; hadSentinel</ID>
+    <ID>CyclomaticComplexMethod:EditorOps.kt$EditorOps$fun backspaceAtStart(blocks: List&lt;EditorBlock&gt;, index: Int): EditResult</ID>
+    <ID>CyclomaticComplexMethod:EditorOps.kt$EditorOps$fun editText(blocks: List&lt;EditorBlock&gt;, index: Int, newText: String, caret: Int, ids: IdSource): EditResult</ID>
+    <ID>CyclomaticComplexMethod:EditorOps.kt$EditorOps$fun setBlockType(blocks: List&lt;EditorBlock&gt;, index: Int, target: BlockType, level: Int = 1): List&lt;EditorBlock&gt;</ID>
+    <ID>CyclomaticComplexMethod:InlineMarks.kt$InlineMarks$private fun emphasis(text: String, at: Int, to: Int): InlineMark?</ID>
+    <ID>CyclomaticComplexMethod:InlineMarks.kt$InlineMarks$private fun scan(text: String, from: Int, to: Int, out: MutableList&lt;InlineMark&gt;)</ID>
+    <ID>CyclomaticComplexMethod:NoteEditorScreen.kt$@Composable fun NoteEditorScreen( viewModel: NoteEditorViewModel, onBack: () -&gt; Unit, imageLoader: ImageLoader? = null, /** Opens sharing for the note (local id; null while a new note is unsaved). */ onShare: ((Long?) -&gt; Unit)? = null, )</ID>
+    <ID>CyclomaticComplexMethod:NoteImagePreparer.kt$NoteImagePreparer$private fun decode(uri: Uri, bytes: ByteArray): Bitmap?</ID>
+    <ID>CyclomaticComplexMethod:NotePreview.kt$internal fun inline(text: String, colors: NotesColors): AnnotatedString</ID>
+    <ID>CyclomaticComplexMethod:NotePreviewModel.kt$NotePreviewModel$fun build(markdown: String): List&lt;PreviewItem&gt;</ID>
+    <ID>CyclomaticComplexMethod:NotesButton.kt$@Composable fun NotesButton( text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, variant: ButtonVariant = ButtonVariant.FILLED, color: ButtonColor = ButtonColor.DEFAULT, loading: Boolean = false, enabled: Boolean = true, @DrawableRes icon: Int? = null, )</ID>
+    <ID>CyclomaticComplexMethod:NotesNavHost.kt$@Composable fun NotesNavHost( container: AppContainer, navController: NavHostController = rememberNavController(), /** Token of a public note link opened with the app (deep link). */ publicNoteToken: String? = null, onPublicNoteOpened: () -&gt; Unit = {}, )</ID>
+    <ID>CyclomaticComplexMethod:NotesScreen.kt$@Composable fun NotesScreen( viewModel: NotesViewModel, onOpenNote: (Long) -&gt; Unit, onNewNote: () -&gt; Unit, onManageCategories: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:RichNoteEditor.kt$@Composable private fun EditorBlockRow( block: EditorBlock, value: TextFieldValue, focused: Boolean, placeholder: String?, requester: FocusRequester, onValueChange: (TextFieldValue) -&gt; Unit, onFocus: (Boolean) -&gt; Unit, onToggleChecked: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>CyclomaticComplexMethod:RichNoteEditor.kt$BlockTransformation$override fun filter(text: AnnotatedString): TransformedText</ID>
+    <ID>CyclomaticComplexMethod:ShareNoteScreen.kt$@Composable private fun ShareBody( state: ShareNoteUiState, remoteId: Long, viewModel: ShareNoteViewModel, modifier: Modifier = Modifier, )</ID>
+    <ID>CyclomaticComplexMethod:SharedNoteScreen.kt$@Composable fun SharedNoteScreen( viewModel: SharedNoteViewModel, onBack: () -&gt; Unit, onOpenLocal: (Long) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:StompFrame.kt$StompFrame.Companion$fun parse(raw: String): StompFrame?</ID>
+    <ID>CyclomaticComplexMethod:SyncPull.kt$SyncPull$suspend fun pullNotes(userId: Long): PullResult</ID>
+    <ID>LongMethod:CategoriesScreen.kt$@Composable fun CategoriesScreen(viewModel: CategoriesViewModel)</ID>
+    <ID>LongMethod:CategoriesScreen.kt$@Composable private fun CategoryFormDialog( form: CategoryForm, onNameChange: (String) -&gt; Unit, onDescriptionChange: (String) -&gt; Unit, onColorChange: (String) -&gt; Unit, onSave: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:EditorToolbar.kt$@Composable fun EditorToolbar( state: RichEditorState?, markdownMode: Boolean, onToggleMarkdown: () -&gt; Unit, modifier: Modifier = Modifier, /** Imagen desde la galeria; nulo = sin boton de imagen. */ onPickImage: (() -&gt; Unit)? = null, /** Imagen desde el portapapeles. */ onPasteImage: (() -&gt; Unit)? = null, /** Hay una subida en curso: el boton espera. */ imageBusy: Boolean = false, )</ID>
+    <ID>LongMethod:NoteEditorScreen.kt$@Composable fun NoteEditorScreen( viewModel: NoteEditorViewModel, onBack: () -&gt; Unit, imageLoader: ImageLoader? = null, /** Opens sharing for the note (local id; null while a new note is unsaved). */ onShare: ((Long?) -&gt; Unit)? = null, )</ID>
+    <ID>LongMethod:NoteEditorScreen.kt$@Composable private fun EditorHeader( title: String, showActions: Boolean, favorite: Boolean, onBack: () -&gt; Unit, onToggleFavorite: () -&gt; Unit, onTrash: () -&gt; Unit, onShare: (() -&gt; Unit)? = null, )</ID>
+    <ID>LongMethod:NoteImageViews.kt$@Composable fun NoteImageBlock( url: String, alt: String, loader: ImageLoader, onOpen: () -&gt; Unit, onRemove: (() -&gt; Unit)?, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:NotePreviewModel.kt$NotePreviewModel$fun build(markdown: String): List&lt;PreviewItem&gt;</ID>
+    <ID>LongMethod:NotesNavHost.kt$@Composable fun NotesNavHost( container: AppContainer, navController: NavHostController = rememberNavController(), /** Token of a public note link opened with the app (deep link). */ publicNoteToken: String? = null, onPublicNoteOpened: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:NotesScreen.kt$@Composable fun NotesScreen( viewModel: NotesViewModel, onOpenNote: (Long) -&gt; Unit, onNewNote: () -&gt; Unit, onManageCategories: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit, )</ID>
+    <ID>LongMethod:NotesTextField.kt$@Composable fun NotesTextField( value: String, onValueChange: (String) -&gt; Unit, label: String, modifier: Modifier = Modifier, error: String? = null, enabled: Boolean = true, keyboardType: KeyboardType = KeyboardType.Text, imeAction: ImeAction = ImeAction.Next, contentType: ContentType? = null, visualTransformation: VisualTransformation = VisualTransformation.None, singleLine: Boolean = true, trailing: (@Composable () -&gt; Unit)? = null, /** Ejemplo dentro del campo vacio. */ placeholder: String? = null, /** Texto libre (titulos, descripciones): mayuscula inicial y autocorreccion. */ capitalization: KeyboardCapitalization = KeyboardCapitalization.None, autoCorrect: Boolean = false, minLines: Int = if (singleLine) 1 else MULTILINE_MIN_LINES, )</ID>
+    <ID>LongMethod:RichNoteEditor.kt$@Composable private fun EditorBlockRow( block: EditorBlock, value: TextFieldValue, focused: Boolean, placeholder: String?, requester: FocusRequester, onValueChange: (TextFieldValue) -&gt; Unit, onFocus: (Boolean) -&gt; Unit, onToggleChecked: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -&gt; Unit)</ID>
+    <ID>LongMethod:ShareNoteScreen.kt$@Composable private fun ShareBody( state: ShareNoteUiState, remoteId: Long, viewModel: ShareNoteViewModel, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:SharedNoteScreen.kt$@Composable fun SharedNoteScreen( viewModel: SharedNoteViewModel, onBack: () -&gt; Unit, onOpenLocal: (Long) -&gt; Unit, )</ID>
+    <ID>LongMethod:SyncPush.kt$SyncPush$suspend fun pushNotes(base: PushResult = PushResult(), progress: PushProgress = PushProgress.None): PushResult</ID>
+    <ID>LongMethod:TrashScreen.kt$@Composable fun TrashScreen(viewModel: TrashViewModel)</ID>
+    <ID>LongParameterList:CategoriesScreen.kt$( form: CategoryForm, onNameChange: (String) -&gt; Unit, onDescriptionChange: (String) -&gt; Unit, onColorChange: (String) -&gt; Unit, onSave: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:CategoryChip.kt$( @DrawableRes icon: Int, onClick: () -&gt; Unit, modifier: Modifier = Modifier, label: String? = null, contentDescription: String? = null, minHeight: androidx.compose.ui.unit.Dp = 28.dp, )</ID>
+    <ID>LongParameterList:CategoryChip.kt$( label: String, selected: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, /** Contador tras la etiqueta (`tabs-tab-count`); oculto si es 0 o nulo. */ count: Int? = null, )</ID>
+    <ID>LongParameterList:EditorToolbar.kt$( state: RichEditorState?, markdownMode: Boolean, onToggleMarkdown: () -&gt; Unit, modifier: Modifier = Modifier, /** Imagen desde la galeria; nulo = sin boton de imagen. */ onPickImage: (() -&gt; Unit)? = null, /** Imagen desde el portapapeles. */ onPasteImage: (() -&gt; Unit)? = null, /** Hay una subida en curso: el boton espera. */ imageBusy: Boolean = false, )</ID>
+    <ID>LongParameterList:NoteCard.kt$( note: Note, onClick: (() -&gt; Unit)?, modifier: Modifier = Modifier, showCategories: Boolean = true, /** Alto maximo del extracto: el de la lista o el de la papelera. */ previewHeight: Dp = LIST_PREVIEW_HEIGHT, meta: @Composable () -&gt; Unit = { NoteDate(note) }, actions: @Composable RowScope.() -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:NoteEditorScreen.kt$( title: String, content: String, rich: RichEditorState?, updatedAt: Long?, imageLoader: ImageLoader?, categories: List&lt;Category&gt;, onTitleChange: (String) -&gt; Unit, onContentChange: (String) -&gt; Unit, onAddCategory: () -&gt; Unit, onRemoveCategory: (Long) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:NoteEditorScreen.kt$( title: String, showActions: Boolean, favorite: Boolean, onBack: () -&gt; Unit, onToggleFavorite: () -&gt; Unit, onTrash: () -&gt; Unit, onShare: (() -&gt; Unit)? = null, )</ID>
+    <ID>LongParameterList:NoteEditorScreen.kt$( value: String, onValueChange: (String) -&gt; Unit, placeholder: String, style: androidx.compose.ui.text.TextStyle, singleLine: Boolean, modifier: Modifier = Modifier, onNext: (() -&gt; Unit)? = null, )</ID>
+    <ID>LongParameterList:NoteImageViews.kt$( url: String, alt: String, loader: ImageLoader, onOpen: () -&gt; Unit, onRemove: (() -&gt; Unit)?, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:NotesButton.kt$( text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, variant: ButtonVariant = ButtonVariant.FILLED, color: ButtonColor = ButtonColor.DEFAULT, loading: Boolean = false, enabled: Boolean = true, @DrawableRes icon: Int? = null, )</ID>
+    <ID>LongParameterList:NotesConfirmationDialog.kt$( open: Boolean, title: String, onConfirm: () -&gt; Unit, onDismiss: () -&gt; Unit, message: String? = null, confirmLabel: String? = null, cancelLabel: String? = null, loading: Boolean = false, )</ID>
+    <ID>LongParameterList:NotesIconButton.kt$( @DrawableRes icon: Int, contentDescription: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, tint: Color = NotesTheme.colors.textMuted, size: IconButtonSize = IconButtonSize.MD, enabled: Boolean = true, )</ID>
+    <ID>LongParameterList:NotesText.kt$( text: String, modifier: Modifier = Modifier, style: TextStyle = NotesTheme.typography.body, color: Color = NotesTheme.colors.textStrong, align: TextAlign? = null, maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Ellipsis, )</ID>
+    <ID>LongParameterList:NotesTextField.kt$( value: String, onValueChange: (String) -&gt; Unit, label: String, modifier: Modifier = Modifier, error: String? = null, enabled: Boolean = true, imeAction: ImeAction = ImeAction.Done, contentType: ContentType = ContentType.Password, )</ID>
+    <ID>LongParameterList:NotesTextField.kt$( value: String, onValueChange: (String) -&gt; Unit, label: String, modifier: Modifier = Modifier, error: String? = null, enabled: Boolean = true, keyboardType: KeyboardType = KeyboardType.Text, imeAction: ImeAction = ImeAction.Next, contentType: ContentType? = null, visualTransformation: VisualTransformation = VisualTransformation.None, singleLine: Boolean = true, trailing: (@Composable () -&gt; Unit)? = null, /** Ejemplo dentro del campo vacio. */ placeholder: String? = null, /** Texto libre (titulos, descripciones): mayuscula inicial y autocorreccion. */ capitalization: KeyboardCapitalization = KeyboardCapitalization.None, autoCorrect: Boolean = false, minLines: Int = if (singleLine) 1 else MULTILINE_MIN_LINES, )</ID>
+    <ID>LongParameterList:Page.kt$( title: String, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, body: String? = null, actionLabel: String? = null, onAction: (() -&gt; Unit)? = null, )</ID>
+    <ID>LongParameterList:RealtimeClient.kt$RealtimeClient$( private val socketUrl: String, private val tokens: AuthTokenSupplier, private val sessionState: StateFlow&lt;SessionState&gt;, private val scope: CoroutineScope, private val onRemoteChange: () -&gt; Unit, private val debounceMillis: Long = DEBOUNCE_MILLIS, private val http: OkHttpClient = defaultClient(), )</ID>
+    <ID>LongParameterList:RichNoteEditor.kt$( block: EditorBlock, value: TextFieldValue, focused: Boolean, placeholder: String?, requester: FocusRequester, onValueChange: (TextFieldValue) -&gt; Unit, onFocus: (Boolean) -&gt; Unit, onToggleChecked: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:SettingsViewModel.kt$SettingsViewModel$( private val session: SessionRepository, private val preferences: AppPreferences, private val syncCoordinator: SyncCoordinator&lt;*&gt;, pendingCount: Flow&lt;PendingStats&gt;, authApi: AuthApi, private val backup: NotesBackup, private val files: BackupFiles, )</ID>
+    <ID>LongParameterList:SharingComponents.kt$( error: SharingError, onRetry: (() -&gt; Unit)?, modifier: Modifier = Modifier, @DrawableRes icon: Int = R.drawable.fa_link_slash, text: String = stringResource(error.messageRes()), errorId: String? = null, )</ID>
+    <ID>LongParameterList:SharingComponents.kt$( value: T, options: List&lt;Pair&lt;T, String&gt;&gt;, onChange: (T) -&gt; Unit, contentDescription: String, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>LongParameterList:SyncPullTest.kt$SyncPullTest$( id: Long, title: String, updatedAt: String, categories: List&lt;Long&gt; = emptyList(), deletedAt: String? = null, favorite: Boolean = false, position: Int? = null, )</ID>
+    <ID>LongParameterList:SyncPush.kt$SyncPush$( rows: List&lt;T&gt;, batch: suspend (List&lt;T&gt;) -&gt; List&lt;Long&gt;?, remoteIdOf: (T) -&gt; Long?, single: suspend (T) -&gt; Unit, onUpdated: suspend (T) -&gt; Unit, onGone: suspend (T) -&gt; Unit, )</ID>
+    <ID>LoopWithTooManyJumpStatements:InlineMarks.kt$InlineMarks$while</ID>
+    <ID>MagicNumber:CategoriesScreen.kt$24</ID>
+    <ID>MagicNumber:CategoriesScreen.kt$3</ID>
+    <ID>MagicNumber:CategoriesScreen.kt$4</ID>
+    <ID>MagicNumber:CategoriesScreen.kt$7</ID>
+    <ID>MagicNumber:CategoriesViewModel.kt$CategoriesViewModel$5_000</ID>
+    <ID>MagicNumber:CategoryChip.kt$16</ID>
+    <ID>MagicNumber:CategoryChip.kt$3</ID>
+    <ID>MagicNumber:CategoryChip.kt$6</ID>
+    <ID>MagicNumber:CategoryChip.kt$8</ID>
+    <ID>MagicNumber:EditorOps.kt$EditorOps$3</ID>
+    <ID>MagicNumber:EditorOps.kt$EditorOps$4</ID>
+    <ID>MagicNumber:EditorToolbar.kt$3</ID>
+    <ID>MagicNumber:EntityCard.kt$3</ID>
+    <ID>MagicNumber:EntityCard.kt$4</ID>
+    <ID>MagicNumber:ImageLoader.kt$ImageLoader.&lt;no name provided&gt;$1024</ID>
+    <ID>MagicNumber:ImageLoader.kt$ImageLoader.Companion$1024</ID>
+    <ID>MagicNumber:ImageLoader.kt$ImageLoader.Companion$8</ID>
+    <ID>MagicNumber:InlineMarks.kt$InlineMarks$3</ID>
+    <ID>MagicNumber:LoadingSkeletons.kt$0.3f</ID>
+    <ID>MagicNumber:LoadingSkeletons.kt$0.7f</ID>
+    <ID>MagicNumber:LoadingSkeletons.kt$3</ID>
+    <ID>MagicNumber:LoadingSkeletons.kt$4</ID>
+    <ID>MagicNumber:LoadingSkeletons.kt$6</ID>
+    <ID>MagicNumber:MarkdownDocument.kt$MarkdownDocument$3</ID>
+    <ID>MagicNumber:MarkdownDocument.kt$MarkdownDocument$4</ID>
+    <ID>MagicNumber:MarkdownDocument.kt$MarkdownDocument$5</ID>
+    <ID>MagicNumber:MarkdownDocument.kt$MarkdownDocument$6</ID>
+    <ID>MagicNumber:NoteCard.kt$3</ID>
+    <ID>MagicNumber:NoteCard.kt$5</ID>
+    <ID>MagicNumber:NoteEditorScreen.kt$10</ID>
+    <ID>MagicNumber:NoteEditorScreen.kt$100</ID>
+    <ID>MagicNumber:NoteEditorScreen.kt$3</ID>
+    <ID>MagicNumber:NoteEditorScreen.kt$4</ID>
+    <ID>MagicNumber:NoteEditorScreen.kt$6</ID>
+    <ID>MagicNumber:NoteImagePreparer.kt$NoteImagePreparer$180f</ID>
+    <ID>MagicNumber:NoteImagePreparer.kt$NoteImagePreparer$270f</ID>
+    <ID>MagicNumber:NoteImagePreparer.kt$NoteImagePreparer$90f</ID>
+    <ID>MagicNumber:NoteImageViews.kt$3</ID>
+    <ID>MagicNumber:NoteImageViews.kt$4</ID>
+    <ID>MagicNumber:NoteImagesApi.kt$NoteImagesApi$100f</ID>
+    <ID>MagicNumber:NotePreviewModel.kt$NotePreviewModel$16</ID>
+    <ID>MagicNumber:NotesBackup.kt$NotesBackup$1000</ID>
+    <ID>MagicNumber:NotesBackup.kt$NotesBackup.Companion$16</ID>
+    <ID>MagicNumber:NotesBackup.kt$NotesBackup.Companion$3</ID>
+    <ID>MagicNumber:NotesBackup.kt$NotesBackup.Companion$4</ID>
+    <ID>MagicNumber:NotesBackup.kt$NotesBackup.Companion$6</ID>
+    <ID>MagicNumber:NotesBackup.kt$NotesBackup.Companion$8</ID>
+    <ID>MagicNumber:NotesButton.kt$5</ID>
+    <ID>MagicNumber:NotesColors.kt$0x66000000</ID>
+    <ID>MagicNumber:NotesColors.kt$0x99000000</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF041E42</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF0B0F16</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF0D0D0D</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF0F141C</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF1A212C</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF1D9A5C</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF1F4F99</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF1F8A55</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF343D4B</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF4D4D4D</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF666666</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF8A92A0</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFF8AB4F8</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFC14444</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFC24A4A</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFC9CED8</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFCCCCCC</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFE6E6E6</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFE8A33A</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFF1F5FB</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFF2F2F2</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFFFA500</ID>
+    <ID>MagicNumber:NotesColors.kt$0xFFFFFFFF</ID>
+    <ID>MagicNumber:NotesGrid.kt$24</ID>
+    <ID>MagicNumber:NotesGrid.kt$3</ID>
+    <ID>MagicNumber:NotesGrid.kt$4</ID>
+    <ID>MagicNumber:NotesNavHost.kt$3</ID>
+    <ID>MagicNumber:NotesNavHost.kt$4</ID>
+    <ID>MagicNumber:NotesScreen.kt$4</ID>
+    <ID>MagicNumber:NotesSearchField.kt$3</ID>
+    <ID>MagicNumber:NotesSearchField.kt$4</ID>
+    <ID>MagicNumber:Page.kt$3</ID>
+    <ID>MagicNumber:Page.kt$4</ID>
+    <ID>MagicNumber:Page.kt$8</ID>
+    <ID>MagicNumber:PublicNoteScreen.kt$10</ID>
+    <ID>MagicNumber:PublicNoteScreen.kt$4</ID>
+    <ID>MagicNumber:PublicNoteScreen.kt$6</ID>
+    <ID>MagicNumber:RealtimeClient.kt$RealtimeClient.Companion$10</ID>
+    <ID>MagicNumber:RealtimeClient.kt$RealtimeClient.Companion$25</ID>
+    <ID>MagicNumber:RealtimeClient.kt$RealtimeClient.Companion$7</ID>
+    <ID>MagicNumber:RealtimeClient.kt$RealtimeClient.Companion$8</ID>
+    <ID>MagicNumber:RichNoteEditor.kt$16</ID>
+    <ID>MagicNumber:RichNoteEditor.kt$18</ID>
+    <ID>MagicNumber:RichNoteEditor.kt$20</ID>
+    <ID>MagicNumber:RichNoteEditor.kt$24</ID>
+    <ID>MagicNumber:RichNoteEditor.kt$3</ID>
+    <ID>MagicNumber:RichNoteEditor.kt$4</ID>
+    <ID>MagicNumber:SettingsScreen.kt$4</ID>
+    <ID>MagicNumber:SettingsScreen.kt$6</ID>
+    <ID>MagicNumber:SettingsViewModel.kt$SettingsViewModel$5_000</ID>
+    <ID>MagicNumber:ShareNoteScreen.kt$3</ID>
+    <ID>MagicNumber:ShareNoteScreen.kt$4</ID>
+    <ID>MagicNumber:ShareNoteScreen.kt$5</ID>
+    <ID>MagicNumber:SharedNoteScreen.kt$10</ID>
+    <ID>MagicNumber:SharedNoteScreen.kt$4</ID>
+    <ID>MagicNumber:SharedNoteScreen.kt$6</ID>
+    <ID>MagicNumber:SharedNotesScreen.kt$3</ID>
+    <ID>MagicNumber:SharedNotesScreen.kt$4</ID>
+    <ID>MagicNumber:SharedNotesScreen.kt$5</ID>
+    <ID>MagicNumber:SharedNotesScreen.kt$6</ID>
+    <ID>MagicNumber:SharingComponents.kt$3</ID>
+    <ID>MagicNumber:SharingComponents.kt$4</ID>
+    <ID>MagicNumber:SharingError.kt$SharingError.Companion$400</ID>
+    <ID>MagicNumber:SharingError.kt$SharingError.Companion$404</ID>
+    <ID>MagicNumber:SharingError.kt$SharingError.Companion$409</ID>
+    <ID>MagicNumber:StompFrame.kt$StompFrame.Companion$4</ID>
+    <ID>MagicNumber:TrashScreen.kt$4</ID>
+    <ID>MagicNumber:TrashScreen.kt$6</ID>
+    <ID>MagicNumber:TrashViewModel.kt$TrashViewModel$5_000</ID>
+    <ID>MatchingDeclarationName:NotesIconButton.kt$IconButtonSize</ID>
+    <ID>MaxLineLength:CategoryChip.kt$style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())))</ID>
+    <ID>MaxLineLength:EditorOps.kt$EditorOps$fun</ID>
+    <ID>MaxLineLength:EditorOps.kt$EditorOps$return EditResult(blocks.replace(index, next), block.id, (sourceCaret - next.prefix.length).coerceIn(0, next.text.length))</ID>
+    <ID>MaxLineLength:EditorOps.kt$EditorOps$return EditResult(result, blocks.getOrNull(index + 1)?.id ?: block.id, if (blocks.getOrNull(index + 1) == null) at else 0)</ID>
+    <ID>MaxLineLength:EditorOps.kt$EditorOps$val head = if (candidate.type == BlockType.CODE) candidate.prefix.length + 1 else candidate.prefix.length</ID>
+    <ID>MaxLineLength:EditorOps.kt$EditorOps$val without = text.removeRange(existing.contentEnd, existing.end).removeRange(existing.start, existing.contentStart)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt$ToolButton</ID>
+    <ID>MaxLineLength:ImageLoader.kt$ImageLoader$return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })</ID>
+    <ID>MaxLineLength:MarkdownDocument.kt$MarkdownDocument$blocks += parseLine(line, ids.next(), previousIsText = previous?.type == BlockType.PARAGRAPH &amp;&amp; previous.text.isNotBlank())</ID>
+    <ID>MaxLineLength:MigrationTest.kt$MigrationTest$"INSERT INTO categories (id, remote_id, name, description, color, updated_at, dirty, purged, local_version) "</ID>
+    <ID>MaxLineLength:MigrationTest.kt$MigrationTest$"VALUES ($id, ${if (id == 1) "NULL" else id * 100}, 'Nota $id', 'texto', 0, NULL, 1, 2, NULL, 0, 1, 0, $id)"</ID>
+    <ID>MaxLineLength:NoteEditorScreen.kt$describedAsImage || runCatching { context.contentResolver.getType(uri) }.getOrNull()?.startsWith("image/") == true</ID>
+    <ID>MaxLineLength:NoteEditorScreen.kt$if (uris.isEmpty()) viewModel.reportImageError(ImageUploadError.NO_CLIPBOARD_IMAGE) else viewModel.uploadImages(uris)</ID>
+    <ID>MaxLineLength:NoteEditorScreen.kt$keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false)</ID>
+    <ID>MaxLineLength:NoteEditorScreen.kt$state.missing -&gt; EmptyState(stringResource(R.string.editor_missing), icon = R.drawable.fa_note_sticky_regular)</ID>
+    <ID>MaxLineLength:NoteImagePreparer.kt$NoteImagePreparer$ExifInterface(bytes.inputStream()).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)</ID>
+    <ID>MaxLineLength:NoteImagePreparer.kt$NoteImagePreparer$return Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, matrix, true).also { if (it !== raw) raw.recycle() }</ID>
+    <ID>MaxLineLength:NoteImagePreparer.kt$NoteImagePreparer$val</ID>
+    <ID>MaxLineLength:NoteImagePreparer.kt$NoteImagePreparer$while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) &gt;= NoteImageRules.MAX_REENCODE_SIDE_PX) sample *= 2</ID>
+    <ID>MaxLineLength:NoteImageViews.kt$.</ID>
+    <ID>MaxLineLength:NoteImageViews.kt$FaIcon(R.drawable.fa_xmark, contentDescription = stringResource(R.string.common_back), tint = Color.White, size = 18.dp)</ID>
+    <ID>MaxLineLength:NoteImageViews.kt$FaIcon(R.drawable.fa_xmark, contentDescription = stringResource(R.string.editor_image_remove), tint = Color.White, size = 14.dp)</ID>
+    <ID>MaxLineLength:NotePreview.kt$PreviewKind.HEADING -&gt; Text(text, style = base.copy(fontWeight = FontWeight.SemiBold, color = colors.textStrong))</ID>
+    <ID>MaxLineLength:NotePreviewModelTest.kt$NotePreviewModelTest$"Title\n===\n![pic](https://x.y/a.png)\n&lt;b&gt;bold&lt;/b&gt; words\n[ref]: https://x.y\n| a | b |\n|---|---|\n| 1 | 2 |"</ID>
+    <ID>MaxLineLength:NotePreviewModelTest.kt$NotePreviewModelTest$assertEquals("a -&gt; b &amp; c 'd' &amp;unknown;", NotePreviewModel.build("a -&amp;gt; b &amp;amp; c &amp;#39;d&amp;#x27; &amp;unknown;").single().text)</ID>
+    <ID>MaxLineLength:NotesButton.kt$val shown = if (loading) Color.Transparent else if (isEnabled) content else content.copy(alpha = DISABLED_ALPHA)</ID>
+    <ID>MaxLineLength:NotesNavHost.kt$if (selected) NotesTheme.colors.accent.copy(alpha = 0.12f) else Color.Transparent</ID>
+    <ID>MaxLineLength:NotesNavHost.kt$tint = if (selected) NotesTheme.colors.accent else NotesTheme.colors.textMuted</ID>
+    <ID>MaxLineLength:NotesNavHost.kt$val viewModel: SharedNoteViewModel = viewModel { container.createSharedNoteViewModel(route.remoteId) }</ID>
+    <ID>MaxLineLength:NotesTextField.kt$FaIcon(R.drawable.fa_circle_exclamation, contentDescription = null, tint = colors.negative, size = 14.dp)</ID>
+    <ID>MaxLineLength:PublicNoteScreen.kt$style = NotesTheme.typography.display.copy(fontSize = 30.sp, lineHeight = 38.sp, color = colors.textStrong)</ID>
+    <ID>MaxLineLength:PublicNoteScreen.kt$val meta = state.updatedAt?.let { "$by · ${stringResource(R.string.public_note_updated, formatNoteDate(it))}" } ?: by</ID>
+    <ID>MaxLineLength:RichEditorState.kt$RichEditorState$if</ID>
+    <ID>MaxLineLength:RichEditorState.kt$RichEditorState$return if (current != null &amp;&amp; current.text == expected) current else TextFieldValue(expected, TextRange(expected.length))</ID>
+    <ID>MaxLineLength:RichEditorState.kt$RichEditorState$values[block.id] = TextFieldValue(SENTINEL + result.text, TextRange(result.selectionStart + 1, result.selectionEnd + 1))</ID>
+    <ID>MaxLineLength:RichNoteEditor.kt$BlockType.CODE -&gt; body.copy(fontFamily = FontFamily.Monospace, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Normal)</ID>
+    <ID>MaxLineLength:RichNoteEditor.kt$ImageViewerDialog(url = open.imageUrl, alt = open.imageAlt, loader = imageLoader, onDismiss = { viewing = null })</ID>
+    <ID>MaxLineLength:RichNoteEditor.kt$modifier = Modifier.width(if (block.type == BlockType.TASK) TASK_MARKER_WIDTH else MARKER_WIDTH).height(lineHeight)</ID>
+    <ID>MaxLineLength:RichNoteEditor.kt$val state = stringResource(if (block.checked) R.string.editor_task_done else R.string.editor_task_pending)</ID>
+    <ID>MaxLineLength:RichNoteEditor.kt$val style = blockStyle(block, colors).copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$importLauncher.launch(arrayOf(BACKUP_MIME_TYPE, "text/plain", "application/octet-stream"))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$status.importing -&gt; pluralStringResource(R.plurals.settings_import_progress, status.total, status.done, status.total)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$status.total == 0 -&gt; stringResource(if (status.importing) R.string.settings_import_working else R.string.settings_export_working)</ID>
+    <ID>MaxLineLength:ShareNoteScreen.kt$NotesText(share.email, style = typography.caption, color = colors.textMuted, maxLines = 1)</ID>
+    <ID>MaxLineLength:ShareNoteScreen.kt$NotesText(stringResource(R.string.share_link_title), style = typography.bodyStrong, color = colors.textStrong)</ID>
+    <ID>MaxLineLength:ShareNoteScreen.kt$state.sharesError != null -&gt; SharingErrorState(state.sharesError, onRetry = viewModel::retry, errorId = state.sharesErrorId)</ID>
+    <ID>MaxLineLength:ShareNoteScreen.kt$stringResource(if (public) R.string.share_link_public_hint else R.string.share_link_restricted_hint)</ID>
+    <ID>MaxLineLength:ShareNoteScreen.kt$val</ID>
+    <ID>MaxLineLength:ShareNoteViewModel.kt$ShareNoteViewModel$.</ID>
+    <ID>MaxLineLength:SharedNoteScreen.kt$NotesText(stringResource(R.string.editor_title_placeholder), style = style.copy(color = colors.textSubtle))</ID>
+    <ID>MaxLineLength:SharedNoteScreen.kt$keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false)</ID>
+    <ID>MaxLineLength:SharedNoteScreen.kt$state.loadError != null -&gt; SharingErrorState(state.loadError!!, onRetry = viewModel::load, errorId = state.loadErrorId)</ID>
+    <ID>MaxLineLength:SharedNoteViewModel.kt$SharedNoteViewModel$.</ID>
+    <ID>MaxLineLength:SharedNotesScreen.kt$Row</ID>
+    <ID>MaxLineLength:SharedNotesScreen.kt$state.error != null &amp;&amp; state.notes.isEmpty() -&gt; SharingErrorState(state.error!!, onRetry = viewModel::refresh, errorId = state.errorId)</ID>
+    <ID>MaxLineLength:SharedNotesViewModel.kt$SharedNotesViewModel$_state.update { it.copy(loading = false, error = SharingError.of(error), errorId = streak.failed(error)) }</ID>
+    <ID>MaxLineLength:SharingComponents.kt$Text(text, style = base.copy(fontStyle = FontStyle.Italic), modifier = Modifier.padding(start = 12.dp))</ID>
+    <ID>MaxLineLength:SharingComponents.kt$val base = NotesTheme.typography.body.copy(color = colors.textStrong, fontWeight = FontWeight.Normal, lineHeight = 26.sp)</ID>
+    <ID>MaxLineLength:SharingDtosTest.kt$SharingDtosTest$val share = json.decodeFromString&lt;NoteShareDto&gt;("""{"userId":1,"email":"x@y.z","username":" ","permission":"READ"}""")</ID>
+    <ID>MaxLineLength:SharingDtosTest.kt$SharingDtosTest$val withAccess = json.decodeFromString&lt;PublicNoteDto&gt;("""{"noteId":42,"title":"t","content":"c","ownerName":"ana"}""")</ID>
+    <ID>MaxLineLength:SyncCoordinatorTest.kt$SyncCoordinatorTest$RemoteNote(id = 5, title = "De la web", updatedAt = "2026-11-20T10:00:00", createdAt = "2026-11-20T10:00:00")</ID>
+    <ID>MaxLineLength:SyncPush.kt$SyncPush$if (row.deletedAt != null) notes.deleteByIds(listOf(row.id)) else notes.unlinkRemote(row.id, newClientId())</ID>
+    <ID>MaxLineLength:SyncPush.kt$SyncPush$suspend</ID>
+    <ID>NestedBlockDepth:RealtimeClient.kt$RealtimeClient$private suspend fun keepConnected()</ID>
+    <ID>ReturnCount:CategoryChip.kt$fun parseHexColor(hex: String?): Color?</ID>
+    <ID>ReturnCount:DragReorderState.kt$DragReorderState$fun translationOf(key: Any): Offset</ID>
+    <ID>ReturnCount:DragReorderState.kt$DragReorderState$private fun overscroll(): Float</ID>
+    <ID>ReturnCount:EditorOps.kt$EditorOps$fun backspaceAtStart(blocks: List&lt;EditorBlock&gt;, index: Int): EditResult</ID>
+    <ID>ReturnCount:EditorOps.kt$EditorOps$fun editText(blocks: List&lt;EditorBlock&gt;, index: Int, newText: String, caret: Int, ids: IdSource): EditResult</ID>
+    <ID>ReturnCount:EditorOps.kt$EditorOps$fun enter(blocks: List&lt;EditorBlock&gt;, index: Int, before: String, after: String, ids: IdSource): EditResult</ID>
+    <ID>ReturnCount:EditorOps.kt$EditorOps$fun insertImages(blocks: List&lt;EditorBlock&gt;, index: Int?, caret: Int, urls: List&lt;String&gt;, ids: IdSource): EditResult</ID>
+    <ID>ReturnCount:EditorOps.kt$EditorOps$fun toggleMark(text: String, start: Int, end: Int, type: MarkType): TextEdit</ID>
+    <ID>ReturnCount:InlineMarks.kt$InlineMarks$private fun closes(text: String, at: Int, to: Int, c: Char, size: Int): Boolean</ID>
+    <ID>ReturnCount:InlineMarks.kt$InlineMarks$private fun emphasis(text: String, at: Int, to: Int): InlineMark?</ID>
+    <ID>ReturnCount:InlineMarks.kt$InlineMarks$private fun link(text: String, at: Int, to: Int): InlineMark?</ID>
+    <ID>ReturnCount:MarkdownDocument.kt$MarkdownDocument$fun parseLine(line: String, id: Long, previousIsText: Boolean = false): EditorBlock</ID>
+    <ID>ReturnCount:NoteEditorScreen.kt$private fun clipboardImageUris(context: Context): List&lt;Uri&gt;</ID>
+    <ID>ReturnCount:NoteEditorViewModel.kt$NoteEditorViewModel$private fun onExternalChange(note: Note)</ID>
+    <ID>ReturnCount:NoteEditorViewModel.kt$NoteEditorViewModel$private suspend fun persistText(force: Boolean): Long?</ID>
+    <ID>ReturnCount:NoteEditorViewModel.kt$NoteEditorViewModel$private suspend fun remoteIdForUpload(support: NoteImageSupport): Long?</ID>
+    <ID>ReturnCount:NoteEditorViewModel.kt$NoteEditorViewModel$private suspend fun uploadAll(support: NoteImageSupport, uris: List&lt;Uri&gt;): ImageUploadError?</ID>
+    <ID>ReturnCount:NoteImagePreparer.kt$NoteImagePreparer$private fun decode(uri: Uri, bytes: ByteArray): Bitmap?</ID>
+    <ID>ReturnCount:NoteImageRules.kt$NoteImageRules$fun resolveUrl(baseUrl: String, responseBody: String): String?</ID>
+    <ID>ReturnCount:NotesBackup.kt$NotesBackup$suspend fun resolve(name: String?, description: String?, color: String?): Long?</ID>
+    <ID>ReturnCount:NotesBackup.kt$NotesBackup.Companion$fun normalizeColor(color: String?): String?</ID>
+    <ID>ReturnCount:NotesViewModel.kt$NotesViewModel$private fun Note.matches(filters: NoteFilters, query: String): Boolean</ID>
+    <ID>ReturnCount:RichEditorState.kt$RichEditorState$fun activeMarks(): Set&lt;MarkType&gt;</ID>
+    <ID>ReturnCount:RichEditorState.kt$RichEditorState$fun onValueChange(blockId: Long, value: TextFieldValue)</ID>
+    <ID>ReturnCount:SearchText.kt$SearchText$fun matches(title: String, content: String, query: String): Boolean</ID>
+    <ID>ReturnCount:SearchText.kt$SearchText$fun similarity(first: String, second: String): Double</ID>
+    <ID>ReturnCount:ServerTime.kt$ServerTime$fun max(a: String?, b: String?): String?</ID>
+    <ID>ReturnCount:ShareLinks.kt$ShareLinks$fun tokenOf(url: String, shareBaseUrl: String): String?</ID>
+    <ID>ReturnCount:SharedNotesViewModel.kt$SharedNotesViewModel$fun refresh()</ID>
+    <ID>ReturnCount:StompFrame.kt$StompFrame.Companion$fun parse(raw: String): StompFrame?</ID>
+    <ID>ReturnCount:SyncPull.kt$SyncPull$suspend fun resetStaleCursors(userId: Long): Boolean</ID>
+    <ID>ReturnCount:SyncPush.kt$SyncPush$private suspend fun &lt;T&gt; updateWithFallback( rows: List&lt;T&gt;, batch: suspend (List&lt;T&gt;) -&gt; List&lt;Long&gt;?, remoteIdOf: (T) -&gt; Long?, single: suspend (T) -&gt; Unit, onUpdated: suspend (T) -&gt; Unit, onGone: suspend (T) -&gt; Unit, ): Int</ID>
+    <ID>SwallowedException:NoteImageViews.kt$error: ImageLoadException</ID>
+    <ID>ThrowsCount:ImageLoader.kt$ImageLoader$private fun download(url: String): ByteArray</ID>
+    <ID>ThrowsCount:NoteImagePreparer.kt$NoteImagePreparer$private fun reencode(uri: Uri, bytes: ByteArray): PreparedImage</ID>
+    <ID>TooGenericExceptionCaught:NoteEditorViewModel.kt$NoteEditorViewModel$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:NoteImagePreparer.kt$NoteImagePreparer$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:RunCatchingNonCancel.kt$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsViewModel.kt$SettingsViewModel$error: Exception</ID>
+    <ID>TooManyFunctions:AppPreferences.kt$AppPreferences : SyncStateStorePendingReorderStore</ID>
+    <ID>TooManyFunctions:CategoryDao.kt$CategoryDao</ID>
+    <ID>TooManyFunctions:EditorOps.kt$EditorOps</ID>
+    <ID>TooManyFunctions:NoteDao.kt$NoteDao</ID>
+    <ID>TooManyFunctions:NoteEditorScreen.kt$dev.sito8943.sitonotas.feature.notes.ui.NoteEditorScreen.kt</ID>
+    <ID>TooManyFunctions:NoteEditorViewModel.kt$NoteEditorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:NoteRepository.kt$NoteRepository</ID>
+    <ID>TooManyFunctions:RichEditorState.kt$RichEditorState</ID>
+    <ID>TooManyFunctions:ShareNoteViewModel.kt$ShareNoteViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:SharingApi.kt$SharingApi : SharingEndpoints</ID>
+    <ID>TooManyFunctions:SharingApi.kt$SharingEndpoints</ID>
+    <ID>TooManyFunctions:SyncApi.kt$NotesApi : NotesEndpoints</ID>
+    <ID>TooManyFunctions:SyncApi.kt$NotesEndpoints</ID>
+  </CurrentIssues>
+</SmellBaseline>
