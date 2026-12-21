@@ -16,9 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import dev.sito8943.sitonotas.ui.foundations.BorderWidth
+import dev.sito8943.kit.ui.foundations.BorderWidth
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesColors
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 

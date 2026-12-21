@@ -47,7 +47,7 @@ import dev.sito8943.sitonotas.core.network.ImageLoader
 import dev.sito8943.sitonotas.ui.elements.FaIcon
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 private sealed interface ImageLoad {

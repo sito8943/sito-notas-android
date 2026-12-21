@@ -27,7 +27,7 @@ import dev.sito8943.sitonotas.feature.notes.editor.EditorToolbar
 import dev.sito8943.sitonotas.feature.notes.editor.MarkdownDocument
 import dev.sito8943.sitonotas.feature.notes.editor.RichEditorState
 import dev.sito8943.sitonotas.feature.notes.editor.RichNoteEditor
-import dev.sito8943.sitonotas.ui.foundations.BorderWidth
+import dev.sito8943.kit.ui.foundations.BorderWidth
 import dev.sito8943.sitonotas.ui.foundations.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -77,7 +77,7 @@ import dev.sito8943.sitonotas.ui.elements.FaIcon
 import dev.sito8943.sitonotas.ui.elements.NotesButton
 import dev.sito8943.sitonotas.ui.elements.NotesIconButton
 import dev.sito8943.sitonotas.ui.elements.NotesText
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.patterns.NotesConfirmationDialog
 import dev.sito8943.sitonotas.ui.patterns.NotesDialog
 import dev.sito8943.sitonotas.ui.templates.EmptyState

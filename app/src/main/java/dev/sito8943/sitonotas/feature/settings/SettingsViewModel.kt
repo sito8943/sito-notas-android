@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dev.sito8943.kit.auth.SessionRepository
 import dev.sito8943.kit.auth.SessionState
 import dev.sito8943.sitonotas.core.data.entity.PendingStats
-import dev.sito8943.sitonotas.core.settings.AppLanguage
+import dev.sito8943.kit.ui.locale.AppLanguage
 import dev.sito8943.sitonotas.core.settings.AppPreferences
 import dev.sito8943.kit.sync.SyncCoordinator
 import dev.sito8943.kit.sync.SyncStatus
@@ -16,7 +16,7 @@ import dev.sito8943.sitonotas.feature.backup.ExportSummary
 import dev.sito8943.sitonotas.feature.backup.ImportSummary
 import dev.sito8943.sitonotas.feature.backup.InvalidBackupException
 import dev.sito8943.sitonotas.feature.backup.NotesBackup
-import dev.sito8943.sitonotas.ui.theme.ThemePreference
+import dev.sito8943.kit.ui.theme.ThemePreference
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

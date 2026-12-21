@@ -28,9 +28,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.sito8943.sitonotas.R
-import dev.sito8943.sitonotas.ui.foundations.BorderWidth
+import dev.sito8943.kit.ui.foundations.BorderWidth
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 /** `#RRGGBB` (o `#RGB`, `#RRGGBBAA`) a color; nulo si no se entiende. */

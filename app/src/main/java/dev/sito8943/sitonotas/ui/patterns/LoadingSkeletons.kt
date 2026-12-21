@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import dev.sito8943.kit.ui.states.Skeleton
 import dev.sito8943.kit.ui.states.SkeletonCard
 import dev.sito8943.kit.ui.states.SkeletonRow
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesKitTheme
 
 /**

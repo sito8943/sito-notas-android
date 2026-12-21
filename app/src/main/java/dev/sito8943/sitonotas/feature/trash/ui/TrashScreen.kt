@@ -30,7 +30,7 @@ import dev.sito8943.sitonotas.ui.elements.NotesButton
 import dev.sito8943.sitonotas.ui.elements.NotesIconButton
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.elements.formatNoteDate
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.patterns.NotesConfirmationDialog
 import dev.sito8943.sitonotas.ui.templates.EmptyState
 import dev.sito8943.sitonotas.ui.templates.Page

@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import dev.sito8943.kit.ui.states.EmptyState as KitEmptyState
 import dev.sito8943.sitonotas.ui.elements.FaIcon
 import dev.sito8943.sitonotas.ui.elements.NotesText
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesKitTheme
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
