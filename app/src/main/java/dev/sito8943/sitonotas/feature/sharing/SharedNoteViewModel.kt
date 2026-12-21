@@ -2,10 +2,11 @@ package dev.sito8943.sitonotas.feature.sharing
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.sito8943.sitonotas.core.sync.ServerTime
+import dev.sito8943.sitonotas.core.util.runCatchingNonCancel
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import dev.sito8943.sitonotas.feature.sharing.data.NoteOwnerDto
 import dev.sito8943.sitonotas.feature.sharing.data.SharingEndpoints
-import dev.sito8943.sitonotas.core.sync.ServerTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
