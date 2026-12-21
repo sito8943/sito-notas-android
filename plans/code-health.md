@@ -2,7 +2,7 @@
 
 Date: 2026-12-21
 
-Status: **planned**
+Status: **in progress** (steps 1, 3, 5-7 done in 0.4.2; step 2 won't do; step 4 deferred to the SitoKit plan)
 
 Summary: Largest-but-one app (103 main files) and the healthiest: 0 TODOs, 0.29% duplication, a cancel-safe `runCatchingNonCancel`, sharing errors reach UI state with error IDs. Remaining issues are copies shared with other apps (Wallet, FocusHabit, the kit), a few dropped failures, and no lint rules or CI.
 
@@ -30,10 +30,10 @@ Summary: Largest-but-one app (103 main files) and the healthiest: 0 TODOs, 0.29%
 
 ## Steps
 
-1. **Step 1 (S)**: handle failure in `UnseenShares.refresh` (log + keep last count, or error flag). Files: `feature/sharing/UnseenShares.kt`.
-2. **Step 2 (S)**: delete local `AccountSwitchDialog`, use the kit's. Files: `feature/sync/AccountSwitchDialog.kt`, `MainActivity.kt`.
-3. **Step 3 (S)**: move `runCatchingNonCancel` to `core/` (or the kit) and use it in the 8 plain `runCatching` sites. Files: `ShareNoteViewModel.kt` + call sites.
-4. **Step 4 (M)**: share `ServerTime`/`AppLocale`/tokens via the kit (SitoKit plan Steps 3-4); merge the `NotesBackup.parse` parser into it.
-5. **Step 5 (S)**: README JDK line, toolchain.
-6. **Step 6 (M)**: detekt (`io.gitlab.arturbosch.detekt`, pinned in `libs.versions.toml`) with `config/detekt.yml` enabling `EmptyCatchBlock`, `SwallowedException`, `ForbiddenComment` (`TODO:`/`FIXME:`/`HACK:`/`XXX:` unless `TODO(#123)`); baseline for existing hits. Files: `build.gradle.kts`, `app/build.gradle.kts`, `gradle/libs.versions.toml`, `config/detekt.yml`. Note only: nothing is installed by this plan.
-7. **Step 7 (M)**: `.github/workflows/ci.yml`: checkout, Temurin 17, `gradle/actions/setup-gradle`, `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lint`, then `npx jscpd@4 --min-lines 10 --threshold 3 app/src/main`. Files: `.github/workflows/ci.yml`.
+1. ~~**Step 1 (S)**: handle failure in `UnseenShares.refresh` (log + keep last count, or error flag). Files: `feature/sharing/UnseenShares.kt`.~~ **Done.** A failed count refresh is logged (`Log.w`, tag `UnseenShares`) and keeps the last count; cancellation still propagates.
+2. ~~**Step 2 (S)**: delete local `AccountSwitchDialog`, use the kit's. Files: `feature/sync/AccountSwitchDialog.kt`, `MainActivity.kt`.~~ **Won't do:** the local `AccountSwitchDialog` is an intentional Notes-themed wrapper; needs a theming slot in the kit.
+3. ~~**Step 3 (S)**: move `runCatchingNonCancel` to `core/` (or the kit) and use it in the 8 plain `runCatching` sites. Files: `ShareNoteViewModel.kt` + call sites.~~ **Done.** `runCatchingNonCancel` lives in `core/util/RunCatchingNonCancel.kt` (with a test). Every `runCatching` in suspend code already used it; the 7 remaining plain `runCatching` (`RichNoteEditor`, `NoteImagePreparer` x2, `NoteEditorScreen` x2, `ShareLinks` x2) are non-suspend parse/probe fallbacks and stay.
+4. ~~**Step 4 (M)**: share `ServerTime`/`AppLocale`/tokens via the kit (SitoKit plan Steps 3-4); merge the `NotesBackup.parse` parser into it.~~ **Deferred** to the SitoKit plan.
+5. ~~**Step 5 (S)**: README JDK line, toolchain.~~ **Done.** README names JDK 17+ (no `gradle-daemon-jvm.properties`, so Gradle runs on `JAVA_HOME`); `CLAUDE.md` says to search SitoKit first. `jvmToolchain` not added.
+6. ~~**Step 6 (M)**: detekt (`io.gitlab.arturbosch.detekt`, pinned in `libs.versions.toml`) with `config/detekt.yml` enabling `EmptyCatchBlock`, `SwallowedException`, `ForbiddenComment` (`TODO:`/`FIXME:`/`HACK:`/`XXX:` unless `TODO(#123)`); baseline for existing hits. Files: `build.gradle.kts`, `app/build.gradle.kts`, `gradle/libs.versions.toml`, `config/detekt.yml`. Note only: nothing is installed by this plan.~~ **Done.** detekt 1.23.8, baseline of 298 hits; `app/lint-baseline.xml` baselines the existing lint findings (182 errors, mostly `MissingTranslation`, and 103 warnings).
+7. ~~**Step 7 (M)**: `.github/workflows/ci.yml`: checkout, Temurin 17, `gradle/actions/setup-gradle`, `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lint`, then `npx jscpd@4 --min-lines 10 --threshold 3 app/src/main`. Files: `.github/workflows/ci.yml`.~~ **Done.** CI needs the `SITOKIT_TOKEN` secret (without it the job warns and skips); Temurin 17; jscpd is blocking (threshold 3%).

@@ -1,0 +1,28 @@
+# Builds on the detekt defaults; only the rules we care about are listed.
+# Existing hits live in detekt-baseline.xml: new code must not add more.
+build:
+  maxIssues: 0
+
+empty-blocks:
+  EmptyCatchBlock:
+    active: true
+
+exceptions:
+  SwallowedException:
+    active: true
+
+style:
+  ForbiddenComment:
+    active: true
+    # `TODO(#123): ...` (issue number) does not match `TODO:`, so it stays allowed.
+    comments:
+      - 'TODO:'
+      - 'FIXME:'
+      - 'HACK:'
+      - 'XXX:'
+    allowedPatterns: ''
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable']

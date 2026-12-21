@@ -18,6 +18,9 @@ Needs [SitoKit](https://github.com/sito8943/SitoKit) cloned next to this repo
 sync coordinator, sign-in screen and settings cells come from it as a Gradle
 composite build.
 
+Requires **JDK 17 or newer** (the code targets Java 17, `app/build.gradle.kts`; there is no
+`gradle-daemon-jvm.properties`, so Gradle runs on whichever JDK is on `JAVA_HOME`; CI uses Temurin 17).
+
 ```bash
 cp local.properties.example local.properties   # set sdk.dir, backend URLs
 ./gradlew assembleDebug

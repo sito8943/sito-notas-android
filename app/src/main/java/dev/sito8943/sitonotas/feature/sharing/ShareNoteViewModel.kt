@@ -3,11 +3,11 @@ package dev.sito8943.sitonotas.feature.sharing
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.sito8943.kit.auth.SessionState
+import dev.sito8943.sitonotas.core.util.runCatchingNonCancel
 import dev.sito8943.sitonotas.feature.notes.NoteRepository
 import dev.sito8943.sitonotas.feature.sharing.data.NoteShareDto
 import dev.sito8943.sitonotas.feature.sharing.data.SharePermission
 import dev.sito8943.sitonotas.feature.sharing.data.SharingEndpoints
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -191,13 +191,3 @@ class ShareNoteViewModel(
 
     fun consumeNotice() = _state.update { it.copy(notice = null) }
 }
-
-/** `runCatching` that lets coroutine cancellation through. */
-internal inline fun <T> runCatchingNonCancel(block: () -> T): Result<T> =
-    try {
-        Result.success(block())
-    } catch (error: CancellationException) {
-        throw error
-    } catch (error: Exception) {
-        Result.failure(error)
-    }

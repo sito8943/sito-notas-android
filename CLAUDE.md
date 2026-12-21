@@ -16,4 +16,5 @@ Native Android client of Sito Notes, offline-first. The web app is the product s
 
 ## Specifics
 - UI: shared rules "Shapes: no pills" and "UI states" in the `sito-android` skill; this app's audits and steps in `plans/PLAN-no-pills.md` and `plans/ui-states.md`.
+- Search SitoKit (`../SitoKit`) and `core/util` before writing a helper.
 - Before changing anything read: `PROJECT_CONTEXT.md`, backend contract `../../servers/notes` (controllers, DTOs, requests), web `../../apps/notes/src/features/notes`. Rules inherited from SitoWallet.

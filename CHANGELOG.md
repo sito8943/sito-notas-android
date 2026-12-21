@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.2 — 2026-12-21
+
+### Changes
+
+- A failed refresh of the unseen-shares badge is logged and keeps the last
+  count (`7ebb83c`).
+- `runCatchingNonCancel` moves to `core/util` (`1ffe10a`).
+- detekt 1.23.8 with `EmptyCatchBlock`, `SwallowedException` and
+  `ForbiddenComment`; lint baseline for the existing findings (`8aa378d`,
+  `dbc6f3b`).
+- CI workflow: tests, debug build, lint, detekt and jscpd against SitoKit
+  (`26b98f2`).
+- README names the JDK requirement; CLAUDE.md says to search SitoKit first
+  (`2df8706`, `9028a2c`).
+- Code-health plan updated (`9f2a810`).
+
+### Fixes
+
+- `SyncPullTest` used the real clock with November fixtures, so two tests
+  failed once the 30-day trash purge passed (`6674146`).
+
 ## 0.4.1 — 2026-12-18
 
 ### Fixes

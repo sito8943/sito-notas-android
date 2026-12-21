@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      # SitoKit is a private repo: the app builds against it as a composite build (`../SitoKit`).
+      - name: Check SitoKit token
+        id: secrets
+        env:
+          SITOKIT_TOKEN: ${{ secrets.SITOKIT_TOKEN }}
+        run: |
+          if [ -n "$SITOKIT_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::SITOKIT_TOKEN is not set; skipping checks (SitoKit cannot be cloned)."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout app
+        if: steps.secrets.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          path: SitoNotas
+
+      - name: Checkout SitoKit
+        if: steps.secrets.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: sito8943/SitoKit
+          token: ${{ secrets.SITOKIT_TOKEN }}
+          path: SitoKit
+
+      # The code targets Java 17 and there is no daemon JVM pin: Temurin 17 runs Gradle.
+      - name: Setup Java
+        if: steps.secrets.outputs.enabled == 'true'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        if: steps.secrets.outputs.enabled == 'true'
+        uses: gradle/actions/setup-gradle@v6
+
+      # Debug tasks only: release signing (keystore.properties) is not needed.
+      - name: Test, build, lint and detekt
+        if: steps.secrets.outputs.enabled == 'true'
+        working-directory: SitoNotas
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lint detekt
+
+      - name: Duplicate code (jscpd)
+        if: steps.secrets.outputs.enabled == 'true'
+        working-directory: SitoNotas
+        run: npx --yes jscpd@4 --min-lines 10 --threshold 3 app/src/main --reporters consoleFull

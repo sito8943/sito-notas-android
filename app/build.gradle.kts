@@ -54,8 +54,8 @@ android {
         applicationId = "com.sito8943.notas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.4.1"
+        versionCode = 7
+        versionName = "0.4.2"
     }
 
     buildFeatures {
@@ -98,6 +98,11 @@ android {
             buildConfigField("String", "SHARE_BASE_URL", "\"$releaseShareUrl\"")
             buildConfigField("String", "WEB_APP_URL", "\"$releaseWebUrl\"")
         }
+    }
+
+    // Existing findings live in the baseline; new ones fail the build.
+    lint {
+        baseline = file("lint-baseline.xml")
     }
 
     compileOptions {
