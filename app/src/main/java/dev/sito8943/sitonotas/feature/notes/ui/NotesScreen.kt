@@ -36,7 +36,7 @@ import dev.sito8943.sitonotas.ui.elements.NotesIconButton
 import dev.sito8943.sitonotas.ui.elements.NotesSearchField
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.patterns.NotesFab
 import dev.sito8943.sitonotas.ui.templates.EmptyState
 import dev.sito8943.sitonotas.ui.templates.Page

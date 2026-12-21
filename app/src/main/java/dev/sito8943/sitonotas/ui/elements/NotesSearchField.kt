@@ -22,7 +22,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import dev.sito8943.sitonotas.R
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 /**

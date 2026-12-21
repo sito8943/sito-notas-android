@@ -48,9 +48,9 @@ import dev.sito8943.sitonotas.feature.sharing.SharedSaveStatus
 import dev.sito8943.sitonotas.feature.sharing.messageRes
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.elements.formatNoteDate
-import dev.sito8943.sitonotas.ui.foundations.BorderWidth
+import dev.sito8943.kit.ui.foundations.BorderWidth
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 /**

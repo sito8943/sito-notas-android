@@ -1,5 +1,7 @@
 package dev.sito8943.sitonotas.ui.theme
 
+import dev.sito8943.kit.ui.theme.ThemePreference
+import dev.sito8943.kit.ui.theme.ResolvedTheme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme

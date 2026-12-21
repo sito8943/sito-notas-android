@@ -36,7 +36,7 @@ import dev.sito8943.sitonotas.ui.elements.ColorDot
 import dev.sito8943.sitonotas.ui.elements.NotesButton
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.elements.NotesTextField
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.patterns.EntityAction
 import dev.sito8943.sitonotas.ui.patterns.EntityCard
 import dev.sito8943.sitonotas.ui.patterns.NotesConfirmationDialog

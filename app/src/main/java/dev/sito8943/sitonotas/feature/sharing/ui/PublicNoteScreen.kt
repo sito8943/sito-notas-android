@@ -24,7 +24,7 @@ import dev.sito8943.sitonotas.feature.sharing.PublicNoteRedirect
 import dev.sito8943.sitonotas.feature.sharing.PublicNoteViewModel
 import dev.sito8943.sitonotas.ui.elements.NotesText
 import dev.sito8943.sitonotas.ui.elements.formatNoteDate
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 
 /** A note opened from its public link (web `PublicNote`): read only, no account needed. */

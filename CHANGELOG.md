@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.3 — 2026-12-21
+
+### Changes
+
+- `runCatchingNonCancel`, `ServerTime`, the spacing/elevation/border tokens,
+  `ThemePreference` and `AppLocale` come from SitoKit 0.2.0 instead of local
+  copies; the account switch dialog uses the kit overload and keeps its look
+  (`9a5103e`).
+- Code-health plan updated (`958315d`).
+
 ## 0.4.2 — 2026-12-21
 
 ### Changes

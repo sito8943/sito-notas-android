@@ -2,7 +2,7 @@ package dev.sito8943.sitonotas.feature.sharing
 
 import android.util.Log
 import dev.sito8943.kit.auth.SessionState
-import dev.sito8943.sitonotas.core.util.runCatchingNonCancel
+import dev.sito8943.kit.network.runCatchingNonCancel
 import dev.sito8943.sitonotas.feature.sharing.data.SharingEndpoints
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

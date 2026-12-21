@@ -2,8 +2,8 @@ package dev.sito8943.sitonotas.ui.patterns
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.Composable
-import dev.sito8943.sitonotas.core.settings.AppLocaleProvider
-import dev.sito8943.sitonotas.core.settings.LocalAppLanguage
+import dev.sito8943.kit.ui.locale.AppLocaleProvider
+import dev.sito8943.kit.ui.locale.LocalAppLanguage
 import dev.sito8943.sitonotas.ui.foundations.Radius
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
 

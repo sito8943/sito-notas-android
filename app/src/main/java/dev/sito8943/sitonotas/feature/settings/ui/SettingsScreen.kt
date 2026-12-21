@@ -34,7 +34,7 @@ import dev.sito8943.kit.ui.settings.SettingsSegmentedRow
 import dev.sito8943.kit.ui.settings.SyncSection
 import dev.sito8943.sitonotas.BuildConfig
 import dev.sito8943.sitonotas.R
-import dev.sito8943.sitonotas.core.settings.AppLanguage
+import dev.sito8943.kit.ui.locale.AppLanguage
 import dev.sito8943.sitonotas.feature.settings.BackupStatus
 import dev.sito8943.sitonotas.feature.settings.SettingsViewModel
 import dev.sito8943.sitonotas.ui.elements.ButtonColor
@@ -42,13 +42,13 @@ import dev.sito8943.sitonotas.ui.elements.ButtonVariant
 import dev.sito8943.sitonotas.ui.elements.FaIcon
 import dev.sito8943.sitonotas.ui.elements.NotesButton
 import dev.sito8943.sitonotas.ui.elements.NotesText
-import dev.sito8943.sitonotas.ui.foundations.BorderWidth
+import dev.sito8943.kit.ui.foundations.BorderWidth
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 import dev.sito8943.sitonotas.ui.templates.Page
 import dev.sito8943.sitonotas.ui.theme.NotesKitTheme
 import dev.sito8943.sitonotas.ui.theme.NotesTheme
-import dev.sito8943.sitonotas.ui.theme.ThemePreference
+import dev.sito8943.kit.ui.theme.ThemePreference
 
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel, onSignIn: () -> Unit) {

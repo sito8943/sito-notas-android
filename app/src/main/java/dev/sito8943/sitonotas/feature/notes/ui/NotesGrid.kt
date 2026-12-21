@@ -24,7 +24,7 @@ import androidx.compose.ui.zIndex
 import dev.sito8943.sitonotas.feature.notes.Note
 import dev.sito8943.sitonotas.feature.notes.NoteListRules
 import dev.sito8943.sitonotas.ui.foundations.Radius
-import dev.sito8943.sitonotas.ui.foundations.spacing
+import dev.sito8943.kit.ui.foundations.spacing
 
 /**
  * Las tarjetas, como `NotesGrid` de la web: rejilla escalonada cuyas columnas
