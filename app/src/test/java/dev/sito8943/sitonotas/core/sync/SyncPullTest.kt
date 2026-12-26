@@ -43,7 +43,7 @@ class SyncPullTest {
         api = FakeNotesApi()
         state = InMemorySyncStateStore()
         // Fixed clock: the fixtures use November 2026 dates, and the trash purge is relative to "now".
-        pull = SyncPull(database, api, state, now = { ServerTime.toEpochMillis("2026-11-25T00:00:00")!! }, pageSize = 2)
+        pull = SyncPull(database, api, state, now = api::now, pageSize = 2)
         engine = SyncEngine(SyncPush(database, api), pull, state)
     }
 

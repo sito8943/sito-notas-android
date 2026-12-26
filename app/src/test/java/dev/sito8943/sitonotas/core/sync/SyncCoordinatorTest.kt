@@ -49,7 +49,7 @@ class SyncCoordinatorTest {
     /** SitoKit's coordinator wired like AppContainer, against Room and a fake server. */
     private fun coordinator(): SyncCoordinator<SyncResult> {
         val state = InMemorySyncStateStore()
-        val engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state), state)
+        val engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state, now = api::now), state)
         return SyncCoordinator(
             sync = engine::sync,
             pendingChanges = database.pendingChanges(),

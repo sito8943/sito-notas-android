@@ -41,7 +41,8 @@ class SyncContractTest {
         categories = CategoryRepository(database, clock)
         api = FakeNotesApi()
         state = InMemorySyncStateStore()
-        engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state, pageSize = 2), state)
+        val pull = SyncPull(database, api, state, now = api::now, pageSize = 2)
+        engine = SyncEngine(SyncPush(database, api), pull, state)
     }
 
     @After

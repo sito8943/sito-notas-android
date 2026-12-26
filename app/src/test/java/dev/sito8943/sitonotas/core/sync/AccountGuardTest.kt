@@ -38,7 +38,7 @@ class AccountGuardTest {
         categories = CategoryRepository(database, clock)
         api = FakeNotesApi()
         state = InMemorySyncStateStore()
-        engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state), state)
+        engine = SyncEngine(SyncPush(database, api), SyncPull(database, api, state, now = api::now), state)
         guard = notesAccountGuard(database, state)
     }
 
