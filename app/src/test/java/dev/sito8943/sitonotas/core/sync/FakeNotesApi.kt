@@ -40,6 +40,12 @@ class FakeNotesApi : NotesEndpoints {
         failOn[name]?.let { throw it }
     }
 
+    /**
+     * El "ahora" que toca pasar a [SyncPull]: el dia siguiente a [stamp]. Con el
+     * reloj real, a los 30 dias la papelera de los tests caducaria sola.
+     */
+    fun now(): Long = ServerTime.toEpochMillis("2026-11-25T00:00:00")!!
+
     private fun stamp(): String =
         ("2026-11-24T10:%02d:%02d".format(clock / 60, clock % 60) + if (newServer) "Z" else "").also { clock++ }
 

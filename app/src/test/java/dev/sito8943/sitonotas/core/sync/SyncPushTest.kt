@@ -252,7 +252,7 @@ class SyncPushTest {
     @Test
     fun `the engine reports sending progress, finishes the pull and throws a partial failure`() = runBlocking {
         val state = InMemorySyncStateStore()
-        val engine = SyncEngine(push, SyncPull(database, api, state), state)
+        val engine = SyncEngine(push, SyncPull(database, api, state, now = api::now), state)
         val ok = notes.create("Ok", "")
         val rejected = notes.create("Rechazada", "")
         val gone = notes.create("Purgada", "")
